@@ -1,0 +1,21 @@
+# Cloudflare Pages / Netlify header rules.
+#
+# The MediaPipe runtime and hand model are ~19 MB on a first visit and live at
+# fixed, unhashed paths. Caching them hard is the difference between a 19 MB
+# download once and on every visit — but not `immutable`, because a future
+# MediaPipe bump would overwrite the same URLs.
+
+/mediapipe/wasm/*
+  Cache-Control: public, max-age=2592000
+  Content-Type: application/wasm
+
+/mediapipe/wasm/*.js
+  Cache-Control: public, max-age=2592000
+  Content-Type: text/javascript
+
+/models/*
+  Cache-Control: public, max-age=2592000
+
+# Next's own bundles are content-hashed, so these really are immutable.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

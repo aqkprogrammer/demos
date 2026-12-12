@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maharashtra Tourism AI – Sahyadri | Pilot Prototype</title>
+<meta name="description" content="Pilot prototype: AI trip planner, 3D destination atlas, multilingual guide, photo lens and authority command centre for Maharashtra tourism.">
+<meta name="theme-color" content="#05060f">
+<script>/* theme before first paint */(function(){var q=new URLSearchParams(location.search).get('theme'),s;try{s=localStorage.getItem('mh.theme')}catch(e){}if(q==='light'||q==='dark')s=q;if(s!=='light'&&s!=='dark')s=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=s})()</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2305060f'/><path d='M4 24l8-13 4 6 4-9 8 16z' fill='%23ff8a3d'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/demos/maharashtra-tourism-ai/css/app.css">
+</head>
+<body>
+<nav id="nav"></nav>
+
+<header id="hero">
+  <div id="slides"></div>
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <div class="hero-in" id="heroIn"></div>
+  <div class="ticker" id="ticker"></div>
+</header>
+
+<main>
+  <section id="atlas"></section>
+  <section id="planner"></section>
+  <section id="guide"></section>
+  <section id="lens"></section>
+  <section id="heritage"></section>
+  <section id="seasons"></section>
+  <section id="stories"></section>
+  <section id="command"></section>
+  <section id="pilot"></section>
+</main>
+<footer id="foot"></footer>
+
+<div id="modal" class="modal hide" role="dialog" aria-modal="true"></div>
+<button id="orb" aria-label="Ask Sahyadri AI"><span></span></button>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script type="module" src="/demos/maharashtra-tourism-ai/js/app.js"></script>
+</body>
+</html>

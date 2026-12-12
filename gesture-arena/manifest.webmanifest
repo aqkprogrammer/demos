@@ -1,0 +1,15 @@
+{
+  "name": "Gesture Arena",
+  "short_name": "Gesture Arena",
+  "description": "A browser arcade you play with your hands. Hand tracking runs locally in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04030e",
+  "theme_color": "#04030e",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

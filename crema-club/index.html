@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Crema Club — Gelato, made cold and slow</title>
+<meta name="description" content="Crema Club is a small gelateria with rooms in Lisbon, Milan, Copenhagen, Tokyo and New York. Six flavours, churned each morning." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23171512'/><text x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23FBF9F5' text-anchor='middle'>c</text></svg>" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<a class="btn" href="#main" style="position:absolute;left:-9999px" onfocus="this.style.left='12px';this.style.top='12px';this.style.zIndex=200" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ─────────── HEADER ─────────── -->
+<header class="hd" id="hudTop">
+  <a class="brand" href="#hero" data-nav="hero">
+    <b>Crema Club</b><span>Est. 2019</span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="Primary"></nav>
+
+  <div class="hd__right">
+    <div class="status" title="Counter temperature, updated live">
+      <i aria-hidden="true"></i><span id="counterTemp">−13.2 °C</span>
+    </div>
+    <button class="btn btn--sm" data-nav="visit">Order</button>
+    <button class="iconbtn" id="menuBtn" aria-label="Search and commands (⌘K)">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ─────────── 01 · HERO ─────────── -->
+<section id="hero" class="hero" data-n="01" data-label="Home">
+  <div class="hero__photo">
+    <img src="assets/counter.png" alt="The Crema Club counter in the late afternoon, cones in the case behind." fetchpriority="high" width="1500" height="940" />
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="label">Gelateria — five rooms, one recipe book</p>
+        <h1 class="display">Made cold,<br /><em>made slowly.</em></h1>
+        <p class="lede">
+          Six flavours, churned each morning in a cold room you can see from the counter.
+          Pistachio from Bronte, cocoa conched overnight, cream cultured for two days.
+        </p>
+        <div class="hero__cta">
+          <button class="btn btn--ondark" data-nav="build">Build a cone <span class="btn__arr" aria-hidden="true">→</span></button>
+          <button class="btn btn--lineondark" data-nav="flavours">See today's flavours</button>
+        </div>
+
+        <div class="hero__now">
+          <span class="hero__now-i" id="heroFlavorIdx">01</span>
+          <div>
+            <h2 id="heroFlavorName">Pistachio Crunch</h2>
+            <p id="heroFlavorTag">Bronte D.O.P. · roasted 14 minutes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__aside">
+        <dl class="hero__spec">
+          <div><dt>Batch</dt><dd id="heroBatch">BR-4417</dd></div>
+          <div><dt>Serve</dt><dd id="pinTemp">−14.0 °C</dd></div>
+          <div><dt>Weight</dt><dd id="pinMass">92 g</dd></div>
+        </dl>
+        <div class="hero__controls">
+          <div class="hero__dots" id="heroDots"></div>
+          <div class="hero__arrows">
+            <button class="iconbtn" id="heroPrev" aria-label="Previous flavour">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+            </button>
+            <button class="iconbtn" id="heroNext" aria-label="Next flavour">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hero__credit">Cais do Sodré, 17:40</p>
+</section>
+
+<!-- ─────────── 02 · FLAVOURS ─────────── -->
+<section id="flavours" class="sec" data-n="02" data-label="Flavours">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="label">Today at the counter</p>
+        <h2 class="display display--sm">Six flavours. No more,<br />and rarely fewer.</h2>
+      </div>
+      <p class="lede">
+        We keep the list short so nothing sits. Choose one and the page follows —
+        the notes, the numbers, and the cone you're building further down.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="gallery__track" id="reactorTrack" role="listbox" aria-label="Flavours"></div>
+      <div class="gallery__foot">
+        <div class="gallery__scrub" id="flavScrub"></div>
+        <div class="gallery__nav">
+          <button class="iconbtn" id="flavPrev" aria-label="Previous flavour">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+          </button>
+          <button class="iconbtn" id="flavNext" aria-label="Next flavour">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flavour">
+      <div class="flavour__copy">
+        <h3 id="fdName">Pistachio Crunch</h3>
+        <p class="body" id="fdBlurb"></p>
+        <ul class="notes" id="fdNotes"></ul>
+        <dl class="spec">
+          <div><dt>Allergens</dt><dd id="fdAllergen">nuts, dairy</dd></div>
+          <div><dt>Batch</dt><dd id="fdBatch">BR-4417</dd></div>
+          <div><dt>Served at</dt><dd id="fdTemp">−14 °C</dd></div>
+        </dl>
+        <button class="btn btn--ghost" id="fdAdd">Add to my cone <span class="btn__arr" aria-hidden="true">↓</span></button>
+      </div>
+
+      <div class="stats">
+        <div class="stats__head">
+          <b>Tasting profile</b>
+          <span>measured in-house, 0–100</span>
+        </div>
+        <div id="gaugeWall"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 03 · THE LAB ─────────── -->
+<section id="lab" class="sec" data-n="03" data-label="The cold room">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="label">The cold room</p>
+        <h2 class="display display--sm">Everything here is<br />measured twice.</h2>
+      </div>
+      <p class="lede">
+        Two freezer banks, twenty-four probes, one number that matters: the size of the ice
+        crystal. Below eleven microns it reads as cream. Above fourteen it reads as ice.
+      </p>
+    </div>
+
+    <div class="lab">
+      <div class="lab__fig">
+        <figure>
+          <div class="fig fig--hover"><img src="assets/cold-room.png" alt="The cold room at Cais do Sodré, seen through the service window." loading="lazy" width="1280" height="820" /></div>
+          <figcaption><span><b>Bank A, 04:20.</b> The night conch has six hours left to run.</span></figcaption>
+        </figure>
+        <div class="lab__copy">
+          <h3>Nine hours of turning</h3>
+          <p class="body">
+            Low-shear conching under nitrogen, then a ninety-second drop to −34 °C. The
+            structure locks before the fat has a chance to reorganise — which is the whole
+            trick, and the only part we won't shorten.
+          </p>
+        </div>
+      </div>
+
+      <div class="panels">
+        <div class="panel panel--wide">
+          <div class="panel__bar">
+            <b>Freezer banks — 24 hour drift</b>
+            <div class="panel__legend">
+              <span><i style="--c:var(--olive)"></i>Bank A</span>
+              <span><i style="--c:var(--amber)"></i>Bank B</span>
+              <span><i style="--c:var(--ink-4)"></i>Ambient</span>
+            </div>
+          </div>
+          <canvas id="chartLine" height="240" aria-label="Line chart of freezer temperatures over 24 hours"></canvas>
+        </div>
+
+        <div class="panel">
+          <div class="panel__bar"><b>What sold this week</b><span class="panel__live">7 days</span></div>
+          <div class="bars" id="demandBars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__bar"><b>Right now</b><span class="panel__live"><i aria-hidden="true"></i>live</span></div>
+          <div class="readouts" id="readouts"></div>
+          <div class="log" id="labLog"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 04 · BUILD ─────────── -->
+<section id="build" class="sec" data-n="04" data-label="Build a cone">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="label">Build a cone</p>
+        <h2 class="display display--sm">Order it the way<br />you'd say it out loud.</h2>
+      </div>
+      <p class="lede">
+        Stack up to four scoops, choose what holds them, and set how cold and how airy you
+        like it. The drawing on the right is your actual order.
+      </p>
+    </div>
+
+    <div class="builder">
+      <div class="builder__controls">
+        <div class="ctrl">
+          <div class="ctrl__head"><b>1 &nbsp;Scoops</b><span id="scoopCount">3 of 4</span></div>
+          <div class="stack" id="stackSlots"></div>
+          <div class="stepper">
+            <button data-scoop="-1" aria-label="Remove a scoop">−</button>
+            <div class="stepper__bar"><i id="scoopFill"></i></div>
+            <button data-scoop="1" aria-label="Add a scoop">+</button>
+          </div>
+          <p class="ctrl__hint">Select a scoop, then pick what goes in it.</p>
+          <div class="chips chips--flavor" id="flavorChips"></div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl__head"><b>2 &nbsp;What holds it</b><span id="vesselCap">holds 4</span></div>
+          <div class="segmented" id="vesselSeg"></div>
+          <p class="ctrl__hint" id="vesselDesc">Pressed in-house, 40 seconds at 187 °C.</p>
+        </div>
+
+        <div class="ctrl ctrl--split">
+          <div>
+            <div class="ctrl__head"><b>3 &nbsp;Serving temperature</b><span id="tempVal">−14.0 °C</span></div>
+            <input type="range" id="tempRange" min="-24" max="-8" step="0.5" value="-14" class="range" aria-label="Serving temperature" />
+            <div class="range__scale"><span>−24</span><span>−16</span><span>−8</span></div>
+            <p class="ctrl__hint" id="tempHint">Structured. Holds an edge on the spoon.</p>
+          </div>
+          <div class="knobwrap">
+            <div class="ctrl__head" style="width:100%"><b>4 &nbsp;Air</b><span id="airVal">28%</span></div>
+            <div class="knob" id="knob" role="slider" tabindex="0" aria-valuemin="8" aria-valuemax="64" aria-valuenow="28" aria-label="Overrun — how much air is whipped in">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="knob__track" cx="60" cy="60" r="46"/>
+                <circle class="knob__fill" cx="60" cy="60" r="46" id="knobFill"/>
+              </svg>
+              <div class="knob__grip" id="knobGrip"><i></i></div>
+              <div class="knob__center"><b id="knobNum">28</b><em>overrun</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl__head"><b>5 &nbsp;Finishes</b><span id="topCount">none</span></div>
+          <div class="chips" id="toppingChips"></div>
+        </div>
+      </div>
+
+      <div class="builder__preview">
+        <div class="preview">
+          <div class="preview__bar">
+            <span class="preview__id">Order <b id="buildHash">CC-0000-000</b></span>
+            <div class="preview__tools">
+              <button class="microbtn" id="spinBtn" aria-pressed="true">Turn</button>
+              <button class="microbtn" id="xrayBtn" aria-pressed="false">Section</button>
+              <button class="microbtn" id="resetBtn">Reset</button>
+            </div>
+          </div>
+          <canvas id="buildCanvas" width="640" height="700" aria-label="Drawing of the cone you are building"></canvas>
+        </div>
+
+        <div class="ticket">
+          <div class="ticket__head"><b>Your order</b><span id="ticketTime">--:--</span></div>
+          <ul class="ticket__list" id="ticketList"></ul>
+          <div class="ticket__row"><span>Energy</span><b id="ticketKcal">0 kcal</b></div>
+          <div class="ticket__row"><span>Weight</span><b id="ticketMass">0 g</b></div>
+          <div class="ticket__total"><span>Total</span><b id="ticketTotal">€0.00</b></div>
+          <button class="btn btn--full" id="fabBtn">Send to the counter <span class="btn__arr" aria-hidden="true">→</span></button>
+          <div class="fab"><i id="fabFill"></i></div>
+          <p class="fab__msg" id="fabMsg">Nothing leaves this page — it's a demo counter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 05 · PROCESS ─────────── -->
+<section id="process" class="sec" data-n="05" data-label="How it's made">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="label">From four in the morning</p>
+        <h2 class="display display--sm">Thirteen hours,<br />one scoop.</h2>
+      </div>
+      <p class="lede">
+        Nothing about this is fast, and most of it is waiting. Here is where the day goes.
+      </p>
+    </div>
+
+    <div class="process">
+      <div class="process__sticky">
+        <figure>
+          <div class="fig"><img src="assets/maker.png" alt="Hands finishing a batch at the marble bench." loading="lazy" width="900" height="1125" /></div>
+          <figcaption><span><b>Bench two.</b> Portioning by weight, not by eye — 92 grams a scoop.</span></figcaption>
+        </figure>
+        <div class="process__clock">
+          <b id="procClock">04:00</b><em id="procPhase">Intake</em>
+        </div>
+        <div class="process__track"><i id="procFill"></i></div>
+      </div>
+      <ol class="steps" id="processSteps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 06 · LOCATIONS ─────────── -->
+<section id="locations" class="sec" data-n="06" data-label="Rooms">
+  <div class="wrap">
+    <div class="sec__head">
+      <div>
+        <p class="label">Where to find us</p>
+        <h2 class="display display--sm">Five rooms,<br />one temperature.</h2>
+      </div>
+      <p class="lede">
+        Every room runs the same two banks and the same recipe book. Hover a marker for
+        today's queue and hold temperature.
+      </p>
+    </div>
+
+    <div class="mapwrap">
+      <div class="mapfield" id="mapField">
+        <canvas id="mapCanvas" aria-hidden="true"></canvas>
+        <div class="mapfield__nodes" id="mapNodes"></div>
+      </div>
+      <ul class="maplist" id="mapList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 07 · VISIT ─────────── -->
+<section id="visit" class="sec" data-n="07" data-label="Visit">
+  <div class="wrap">
+    <div class="visit">
+      <div class="visit__copy">
+        <p class="label">Come by, or send it ahead</p>
+        <h2 class="display display--sm">Reserve a cone.</h2>
+        <p class="lede">
+          Pre-orders open ninety minutes before service. Tell us when you'll arrive and it
+          will be packed cold and waiting.
+        </p>
+        <figure style="margin:1.8rem 0 0">
+          <div class="fig fig--hover" style="aspect-ratio:16/10"><img src="assets/counter-detail.png" alt="The pass at Cais do Sodré, cones ready for service." loading="lazy" width="1280" height="820" /></div>
+          <figcaption><span><b>Cais do Sodré.</b> Pre-orders are packed at the far end of the pass.</span></figcaption>
+        </figure>
+
+        <div class="visit__contact">
+          <a href="mailto:hello@cremaclub.example">hello@cremaclub.example</a>
+          <a href="tel:+351000000000">+351 000 000 000</a>
+          <a href="#locations" data-nav="locations">Opening hours by room</a>
+        </div>
+      </div>
+
+      <form class="form" id="terminal" autocomplete="off" novalidate>
+        <p class="form__note">
+          This is a demonstration build. Nothing you type is sent anywhere, stored, or tracked.
+        </p>
+        <div class="form__row">
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" placeholder="Who's eating" />
+          </div>
+          <div class="field">
+            <label for="termNode">Room</label>
+            <select id="termNode" name="node"></select>
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label for="fTime">Pick-up</label>
+            <input type="time" id="fTime" name="time" value="18:30" />
+          </div>
+          <div class="field">
+            <label for="fNote">Anything we should know</label>
+            <input type="text" id="fNote" name="note" placeholder="Allergies, surprises" />
+          </div>
+        </div>
+        <button class="btn btn--full" type="submit">Reserve <span class="btn__arr" aria-hidden="true">→</span></button>
+        <div class="form__log" id="termLog" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <b>Crema Club</b>
+        <p>A small gelateria with five rooms. We make six flavours a day and sell them until they're gone.</p>
+      </div>
+      <div class="foot__col">
+        <b>The shop</b>
+        <a href="#flavours" data-nav="flavours">Flavours</a>
+        <a href="#build" data-nav="build">Build a cone</a>
+        <a href="#visit" data-nav="visit">Reserve</a>
+      </div>
+      <div class="foot__col">
+        <b>The work</b>
+        <a href="#process" data-nav="process">How it's made</a>
+        <a href="#lab" data-nav="lab">The cold room</a>
+        <a href="#locations" data-nav="locations">Rooms</a>
+      </div>
+      <div class="foot__col">
+        <b>Details</b>
+        <a href="#">Allergens</a>
+        <a href="#">Sourcing</a>
+        <a href="#">Privacy</a>
+      </div>
+    </div>
+    <div class="foot__end">
+      <span>© 2026 Crema Club — demonstration build, no real orders.</span>
+      <span id="footTemp">Holding −18.2 °C</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8 13V4M4 7.5 8 3.5l4 4"/></svg>
+</button>
+
+<div class="prefs" id="prefs">
+  <button data-toggle="motion" aria-pressed="false" title="Reduce animation">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h3l2-4 2.5 8L12 8h2"/></svg>Motion
+  </button>
+  <button data-toggle="theme" aria-pressed="false" title="Switch to dark">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z"/></svg>Dark
+  </button>
+</div>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Commands" hidden>
+  <div class="palette__scrim" data-close></div>
+  <div class="palette__box">
+    <div class="palette__input">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
+      <input type="text" id="paletteInput" placeholder="Jump to a section, pick a flavour…" aria-label="Search commands" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList"></ul>
+    <div class="palette__foot"><kbd>↑↓</kbd> move <kbd>↵</kbd> select <kbd>1–7</kbd> jump to section</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

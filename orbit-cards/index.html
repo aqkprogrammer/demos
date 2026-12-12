@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Orbit Cards — a 3D wallet interface: a ring of credit cards you can spin, sort and open." />
+<title>Orbit Cards — Wallet OS</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app" id="app" data-boot>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="floor"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- boot -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__mark"></div>
+    <p class="boot__label">Initialising wallet<span>...</span></p>
+    <div class="boot__bar"><i></i></div>
+  </div>
+
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Orbit</span>
+      <span class="brand__sub">Wallet&nbsp;OS</span>
+    </div>
+
+    <div class="telemetry" aria-hidden="true">
+      <span class="tel"><b id="telMode">Orbit</b><i>layout</i></span>
+      <span class="tel"><b id="telCard">Obsidian</b><i>focus</i></span>
+      <span class="tel"><b id="telVel">0.22</b><i>rad/s</i></span>
+      <span class="tel"><b id="telFps">60</b><i>fps</i></span>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero" id="hero">
+    <p class="eyebrow"><span class="eyebrow__line"></span>Eight cards · one surface</p>
+    <h1>One ring.<br />Every card you carry.</h1>
+    <p class="hero__sub">Drag, flick or scroll to spin. Tap a card to open it.</p>
+  </section>
+
+  <!-- stage -->
+  <div class="stage" id="stage">
+    <div class="hub" id="hub" aria-hidden="true">
+      <div class="hub__glow"></div>
+      <div class="hub__ring"></div>
+      <div class="hub__ring hub__ring--2"></div>
+      <div class="hub__ring hub__ring--3"></div>
+    </div>
+    <div class="orbit" id="orbit">
+      <div class="path" id="path" aria-hidden="true"></div>
+      <div class="mirror" id="mirror" aria-hidden="true"></div>
+      <!-- cards injected by script.js -->
+    </div>
+    <div class="peek-hint" id="peekHint" aria-hidden="true">Hold to peek</div>
+  </div>
+
+  <!-- hud -->
+  <footer class="hud" id="hud">
+    <div class="hud__row">
+      <div class="seg" id="modes" role="tablist" aria-label="Layout">
+        <button class="seg__btn is-on" data-mode="orbit" role="tab" aria-selected="true">Orbit</button>
+        <button class="seg__btn" data-mode="fan"   role="tab" aria-selected="false">Fan</button>
+        <button class="seg__btn" data-mode="wall"  role="tab" aria-selected="false">Wall</button>
+        <button class="seg__btn" data-mode="stack" role="tab" aria-selected="false">Stack</button>
+        <span class="seg__pill" id="segPill" aria-hidden="true"></span>
+      </div>
+
+      <div class="cluster">
+        <button class="icobtn" id="playBtn" aria-pressed="false" aria-label="Play or pause the orbit" title="Play / pause  (space)">
+          <svg class="icon icon--pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.2" y="2.5" width="3.4" height="11" rx="1.2"/><rect x="9.4" y="2.5" width="3.4" height="11" rx="1.2"/></svg>
+          <svg class="icon icon--play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.6v10.8a1 1 0 0 0 1.53.85l8.4-5.4a1 1 0 0 0 0-1.7l-8.4-5.4A1 1 0 0 0 4 2.6Z"/></svg>
+        </button>
+
+        <button class="icobtn" id="dirBtn" aria-label="Reverse direction" title="Reverse  (r)">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h9.2L9 3.8 10 2.8 13.9 6.7 10 10.6 9 9.5l2.2-2.2H2Z"/><path d="M14 12H4.8L7 14.2 6 15.2 2.1 11.3 6 7.4 7 8.5 4.8 10.7H14Z" opacity=".55"/></svg>
+        </button>
+
+        <button class="icobtn" id="snapBtn" aria-pressed="true" aria-label="Snap to nearest card" title="Magnetic snap  (s)">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h3v6a1 1 0 0 0 2 0V2h3v6a4 4 0 0 1-8 0V2Z"/><rect x="4" y="12.4" width="3" height="1.8" rx=".6"/><rect x="9" y="12.4" width="3" height="1.8" rx=".6"/></svg>
+        </button>
+
+        <label class="slider" title="Orbit speed">
+          <span>Speed</span>
+          <input type="range" id="speed" min="0" max="200" value="100" aria-label="Orbit speed" />
+        </label>
+
+        <label class="slider" title="Ring depth">
+          <span>Depth</span>
+          <input type="range" id="depth" min="40" max="140" value="100" aria-label="Ring depth" />
+        </label>
+      </div>
+
+      <div class="cluster">
+        <button class="icobtn icobtn--wide" id="privacyBtn" aria-pressed="false" title="Mask every number  (m)">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3c3.2 0 5.7 2.2 6.7 4.4a1.4 1.4 0 0 1 0 1.2C13.7 10.8 11.2 13 8 13s-5.7-2.2-6.7-4.4a1.4 1.4 0 0 1 0-1.2C2.3 5.2 4.8 3 8 3Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          <span id="privacyLabel">Numbers</span>
+        </button>
+
+        <div class="swatches" id="swatches" role="group" aria-label="Accent colour">
+          <button class="sw is-on" data-accent="violet" style="--sw:#8b7bff" aria-label="Violet"></button>
+          <button class="sw" data-accent="cyan"   style="--sw:#3ce0ff" aria-label="Cyan"></button>
+          <button class="sw" data-accent="amber"  style="--sw:#ffb454" aria-label="Amber"></button>
+          <button class="sw" data-accent="lime"   style="--sw:#9cff57" aria-label="Lime"></button>
+        </div>
+
+        <button class="icobtn" id="helpBtn" aria-label="Keyboard shortcuts" title="Shortcuts  (?)">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5A6.5 6.5 0 1 1 8 14.5 6.5 6.5 0 0 1 8 1.5Zm.05 9.3a.95.95 0 1 0 0 1.9.95.95 0 0 0 0-1.9ZM8.2 3.7c-1.5 0-2.5.8-2.8 2.2l1.4.3c.2-.7.6-1.1 1.3-1.1.6 0 1.1.4 1.1 1 0 .5-.2.8-.9 1.3-.8.6-1.1 1.1-1 2.1h1.4c0-.6.1-.8.8-1.4.8-.6 1.2-1.2 1.2-2.1 0-1.4-1.1-2.3-2.5-2.3Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="caption" id="caption">Drag to spin · tap a card to open it</p>
+  </footer>
+
+  <!-- detail view -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName" aria-hidden="true">
+    <button class="grip" id="grip" aria-label="Drag down to close"></button>
+
+    <div class="detail__bar">
+      <div class="pager">
+        <button class="pager__btn" data-nav="prev" aria-label="Previous card">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2.6 4.6 8 10 13.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="pager__dots" id="pagerDots"></span>
+        <button class="pager__btn" data-nav="next" aria-label="Next card">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.6 11.4 8 6 13.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <button class="detail__close" id="detailClose" aria-label="Close card detail">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="detail__scroll" id="detailBody"><!-- rendered by script.js --></div>
+  </aside>
+
+  <!-- shortcuts -->
+  <div class="modal" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-hidden="true">
+    <div class="modal__panel">
+      <h2 id="helpTitle">Controls</h2>
+      <ul class="keys">
+        <li><kbd>Space</kbd><span>Play / pause the orbit</span></li>
+        <li><kbd>&larr;</kbd><kbd>&rarr;</kbd><span>Step between cards</span></li>
+        <li><kbd>Enter</kbd><span>Open the focused card</span></li>
+        <li><kbd>F</kbd><span>Flip the open card</span></li>
+        <li><kbd>1</kbd><kbd>4</kbd><span>Orbit · Fan · Wall · Stack</span></li>
+        <li><kbd>R</kbd><kbd>S</kbd><span>Reverse · magnetic snap</span></li>
+        <li><kbd>M</kbd><span>Mask all numbers</span></li>
+        <li><kbd>Esc</kbd><span>Close</span></li>
+      </ul>
+      <h2 style="margin-top:24px">Gestures</h2>
+      <ul class="keys">
+        <li><b>Drag</b><span>Spin the ring, flick for momentum</span></li>
+        <li><b>Scroll</b><span>Spin · <kbd>Alt</kbd> scroll for depth</span></li>
+        <li><b>Hold</b><span>Peek at a card</span></li>
+        <li><b>Swipe up</b><span>Open · swipe down to close</span></li>
+        <li><b>Pinch</b><span>Push the ring away or pull it in</span></li>
+      </ul>
+      <button class="btn btn--ghost" id="helpClose">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

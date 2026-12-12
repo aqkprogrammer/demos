@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en" data-accent="brass">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SARTOR — The Anatomy of a Suit</title>
+<meta name="description" content="A bespoke tailoring house in the Nocturne District. Fifteen components, eighty-four hours, three fittings — and a jacket drafted around one body." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7f4ef'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%231a1714'%3ES%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<header class="masthead" id="hudTop">
+  <div class="masthead-inner">
+    <a class="brand" href="#top">
+      <span class="brand-name">Sartor</span>
+      <span class="brand-rule" aria-hidden="true"></span>
+      <span class="brand-sub">Bespoke tailoring · est. 1992</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#anatomy">Anatomy</a>
+      <a href="#forge">Cloth</a>
+      <a href="#collection">Collection</a>
+      <a href="#fitting">Fitting</a>
+    </nav>
+    <div class="masthead-actions">
+      <button class="chip" id="paletteBtn" aria-label="Open quick navigation (Command K)">
+        <span>Jump to</span><kbd>⌘K</kbd>
+      </button>
+      <a class="btn btn-solid" href="#fitting">Book a fitting</a>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="railFill"></i></div>
+</header>
+
+<main id="main">
+
+  <!-- ── HERO ─────────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Nocturne District, London</p>
+        <h1>The Anatomy<br />of a <em>Suit</em></h1>
+        <p class="standfirst">
+          A jacket is fifteen pieces of cloth, an argument about shoulders, and
+          eighty-four hours of somebody’s attention. We draft ours around one
+          body — yours — and we will happily show you every seam.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#fitting">Book a fitting</a>
+          <a class="btn btn-quiet" href="#anatomy">See how it’s made</a>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Established</dt><dd>1992</dd></div>
+          <div><dt>Benches</dt><dd>14</dd></div>
+          <div><dt>Next opening</dt><dd>9 days</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure">
+        <div class="frame">
+          <img id="heroPhoto" alt="" width="1920" height="1281" fetchpriority="high" decoding="async" />
+        </div>
+        <figcaption><span class="cap-rule" aria-hidden="true"></span><span id="heroCaption"></span></figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <!-- ── 01 ANATOMY ───────────────────────────────────────────── -->
+  <section class="section anatomy" id="anatomy">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="sec-index">01 — Anatomy</p>
+        <h2>Fifteen pieces, in the order they meet</h2>
+        <p class="sec-lede">
+          Scroll and the jacket comes apart. Every component is drawn from our own
+          block: what it’s cut from, how far it sits from the next piece, and how
+          long it takes at the bench.
+        </p>
+      </header>
+    </div>
+
+    <div class="anatomy-sticky">
+      <div class="wrap anatomy-grid">
+        <aside class="panel panel-parts">
+          <header class="panel-head"><h3>Components</h3><span id="partCount">15</span></header>
+          <ol class="part-list" id="partList"></ol>
+        </aside>
+
+        <figure class="plate" id="stage">
+          <div class="plate-head" aria-hidden="true">
+            <span>Plate 01 — single-breasted jacket, exploded</span>
+            <span class="stage-tag--tr" id="stageExplode">Explode 0%</span>
+          </div>
+
+          <div class="stage-scene" id="scene">
+            <svg class="suit" id="suit" viewBox="0 0 480 620" role="img" aria-label="Exploded technical view of a bespoke jacket">
+              <defs>
+                <linearGradient id="gCloth" x1="0" y1="0" x2="0.4" y2="1">
+                  <stop offset="0%"  class="s-warp" />
+                  <stop offset="55%" class="s-base" />
+                  <stop offset="100%" class="s-weft" />
+                </linearGradient>
+                <linearGradient id="gCloth2" x1="1" y1="0" x2="0.2" y2="1">
+                  <stop offset="0%"  class="s-base" />
+                  <stop offset="60%" class="s-weft" />
+                  <stop offset="100%" class="s-warp" />
+                </linearGradient>
+                <linearGradient id="gLine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" class="s-acc" stop-opacity=".55" />
+                  <stop offset="100%" class="s-acc" stop-opacity=".08" />
+                </linearGradient>
+                <filter id="fSoft" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="7" result="b" />
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <pattern id="pWeave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="6" height="6" fill="transparent"/>
+                  <path d="M0 3 H6" stroke="#fff" stroke-opacity=".05" stroke-width="1.4"/>
+                </pattern>
+              </defs>
+
+              <g id="suitShadow" class="suit-shadow"><ellipse cx="240" cy="560" rx="150" ry="16" /></g>
+
+              <g class="part" data-part="lining">
+                <path d="M186,138 C214,128 266,128 294,138 L288,486 C266,498 214,498 192,486 Z" fill="url(#gLine)" class="stroke-acc" stroke-opacity=".5" stroke-width="1"/>
+                <path d="M240,138 L240,492" class="stroke-acc no-fill" stroke-opacity=".35" stroke-dasharray="4 7" stroke-width="1"/>
+              </g>
+
+              <g class="part" data-part="back">
+                <path d="M152,104 C186,84 294,84 328,104 L360,190 L352,520 L128,520 L120,190 Z" fill="url(#gCloth2)"/>
+                <path d="M152,104 C186,84 294,84 328,104 L360,190 L352,520 L128,520 L120,190 Z" fill="url(#pWeave)"/>
+                <path d="M240,110 L240,520" stroke="#000" stroke-opacity=".35" stroke-width="1.2"/>
+              </g>
+
+              <g class="part" data-part="front-l">
+                <path d="M152,104 L124,186 L134,516 L232,516 L238,150 Z" fill="url(#gCloth)"/>
+                <path d="M152,104 L124,186 L134,516 L232,516 L238,150 Z" fill="url(#pWeave)"/>
+                <path d="M231,166 L226,508" class="stitch"/>
+              </g>
+              <g class="part" data-part="front-r">
+                <path d="M328,104 L356,186 L346,516 L248,516 L242,150 Z" fill="url(#gCloth)"/>
+                <path d="M328,104 L356,186 L346,516 L248,516 L242,150 Z" fill="url(#pWeave)"/>
+                <path d="M249,166 L254,508" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="lapel-l">
+                <path d="M238,150 L190,120 C176,152 178,214 198,268 L240,200 Z" fill="url(#gCloth2)"/>
+                <path d="M236,156 L200,132 C190,160 192,208 206,252" class="stitch"/>
+                <path d="M204,168 l14,9" class="stitch stitch--bold"/>
+              </g>
+              <g class="part" data-part="lapel-r">
+                <path d="M242,150 L290,120 C304,152 302,214 282,268 L240,200 Z" fill="url(#gCloth2)"/>
+                <path d="M244,156 L280,132 C290,160 288,208 274,252" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="collar">
+                <path d="M190,120 C206,102 274,102 290,120 L280,94 C256,78 224,78 200,94 Z" class="fill-weft"/>
+                <path d="M196,112 C214,96 266,96 284,112" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="sleeve-l">
+                <path d="M124,186 L98,214 C80,306 84,404 102,470 L168,460 C152,378 148,268 152,196 Z" fill="url(#gCloth)"/>
+                <path d="M124,186 L98,214 C80,306 84,404 102,470 L168,460 C152,378 148,268 152,196 Z" fill="url(#pWeave)"/>
+                <path d="M140,200 C130,290 132,380 146,452" class="stitch"/>
+              </g>
+              <g class="part" data-part="sleeve-r">
+                <path d="M356,186 L382,214 C400,306 396,404 378,470 L312,460 C328,378 332,268 328,196 Z" fill="url(#gCloth)"/>
+                <path d="M356,186 L382,214 C400,306 396,404 378,470 L312,460 C328,378 332,268 328,196 Z" fill="url(#pWeave)"/>
+                <path d="M340,200 C350,290 348,380 334,452" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="cuff-l">
+                <path d="M102,470 L168,460 L172,496 L106,506 Z" class="fill-weft"/>
+                <circle cx="118" cy="483" r="3.2" class="btn-dot"/><circle cx="130" cy="481" r="3.2" class="btn-dot"/>
+                <circle cx="142" cy="479" r="3.2" class="btn-dot"/><circle cx="154" cy="477" r="3.2" class="btn-dot"/>
+              </g>
+              <g class="part" data-part="cuff-r">
+                <path d="M378,470 L312,460 L308,496 L374,506 Z" class="fill-weft"/>
+                <circle cx="362" cy="483" r="3.2" class="btn-dot"/><circle cx="350" cy="481" r="3.2" class="btn-dot"/>
+                <circle cx="338" cy="479" r="3.2" class="btn-dot"/><circle cx="326" cy="477" r="3.2" class="btn-dot"/>
+              </g>
+
+              <g class="part" data-part="pocket-l">
+                <path d="M146,356 L224,346 L226,380 L148,390 Z" fill="url(#gCloth2)"/>
+                <path d="M150,362 L221,353" class="stitch"/>
+              </g>
+              <g class="part" data-part="pocket-r">
+                <path d="M334,356 L256,346 L254,380 L332,390 Z" fill="url(#gCloth2)"/>
+                <path d="M330,362 L259,353" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="chest">
+                <path d="M184,238 C200,228 224,226 236,229 L236,243 C222,240 200,242 187,250 Z" fill="url(#gCloth2)"/>
+                <path d="M188,240 C202,232 222,231 233,233" class="stitch"/>
+              </g>
+
+              <g class="part" data-part="buttons">
+                <circle cx="238" cy="306" r="8" class="btn-dot btn-dot--lg"/>
+                <circle cx="238" cy="352" r="8" class="btn-dot btn-dot--lg"/>
+                <path d="M238,306 L238,352" class="stroke-acc no-fill" stroke-opacity=".3" stroke-dasharray="2 5"/>
+              </g>
+            </svg>
+            <svg class="leaders" id="leaders" viewBox="0 0 1000 700" aria-hidden="true"></svg>
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+
+          <figcaption class="plate-foot">
+            <span class="stage-tag--bl">Drawn to the house block, 1:8</span>
+            <span class="stage-tag--br">15 components</span>
+          </figcaption>
+        </figure>
+
+        <aside class="panel panel-read">
+          <header class="panel-head"><h3>Component</h3><span id="readCode">—</span></header>
+          <div class="read-body">
+            <h4 id="readName">Hover a component</h4>
+            <p id="readNote">
+              The jacket separates as you scroll. Each piece carries its own entry,
+              tolerance and stitch count.
+            </p>
+            <dl class="read-specs" id="readSpecs"></dl>
+          </div>
+          <div class="read-foot">
+            <label class="slider-row">
+              <span>Explode</span>
+              <input type="range" id="explodeManual" min="0" max="100" value="0" aria-label="Explode amount" />
+              <b id="explodeVal">0%</b>
+            </label>
+            <div class="read-toggles">
+              <button class="mini" data-toggle="wire">Pattern lines</button>
+              <button class="mini" data-toggle="spin">Rotate</button>
+              <button class="mini" data-toggle="labels">Labels</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div class="anatomy-scrollspace" id="anatomySpace"></div>
+  </section>
+
+  <!-- ── 02 CLOTH ─────────────────────────────────────────────── -->
+  <section class="section forge" id="forge">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="sec-index">02 — Cloth</p>
+          <h2>Choose the cloth, and the jacket follows</h2>
+        </div>
+        <p class="sec-lede">
+          Weight, weave and finish decide how a jacket hangs long before anyone
+          picks up shears. Change anything below and the cloth is re-woven on
+          screen at forty times life size — and the plate above changes with it.
+        </p>
+      </header>
+
+      <div class="forge-grid">
+        <div class="panel forge-controls">
+          <header class="panel-head"><h3>Specification</h3><span id="forgeRev">Draft</span></header>
+
+          <div class="ctl">
+            <div class="ctl-label"><span>Cloth</span><b id="clothMill">—</b></div>
+            <div class="swatches" id="cloths"></div>
+          </div>
+
+          <div class="ctl">
+            <label class="ctl-label" for="density"><span>Weave density</span><b><span id="densityVal">72</span> ends/cm</b></label>
+            <input type="range" id="density" min="28" max="120" value="72" />
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-label"><span>Lapel</span></div>
+            <div class="seg" id="lapels" role="group" aria-label="Lapel"></div>
+          </div>
+
+          <div class="ctl">
+            <label class="ctl-label" for="silhouette"><span>Silhouette</span><b><span id="silVal">54</span> drape</b></label>
+            <input type="range" id="silhouette" min="0" max="100" value="54" />
+            <div class="ctl-scale"><span>Sharp</span><span>Neutral</span><span>Soft</span></div>
+          </div>
+
+          <div class="ctl">
+            <label class="ctl-label" for="canvasAmt"><span>Canvas</span><b><span id="canvasVal">68</span>% floating</b></label>
+            <input type="range" id="canvasAmt" min="0" max="100" value="68" />
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-label"><span>Vent</span></div>
+            <div class="seg" id="vents" role="group" aria-label="Vent"></div>
+          </div>
+
+          <div class="ctl">
+            <div class="ctl-label"><span>Lining silk</span></div>
+            <div class="accents" id="accents" role="group" aria-label="Lining silk"></div>
+          </div>
+
+          <div class="ctl ctl-row">
+            <button class="btn btn-quiet" id="randomise">Surprise me</button>
+            <button class="btn btn-solid" id="commit">Save this spec</button>
+          </div>
+        </div>
+
+        <figure class="panel forge-view">
+          <header class="panel-head"><h3>Cloth, magnified</h3><span id="weaveName">Twill 2/1</span></header>
+          <div class="weave-wrap">
+            <canvas id="weave"></canvas>
+            <span class="weave-mag" aria-hidden="true">×<b id="weaveMag">40</b></span>
+          </div>
+          <div class="weave-strip" id="weaveStrip"></div>
+        </figure>
+
+        <div class="panel forge-out">
+          <header class="panel-head"><h3>What you get</h3></header>
+          <ul class="attrs" id="attrs"></ul>
+          <dl class="spec" id="spec"></dl>
+          <div class="quote">
+            <span>Estimate</span>
+            <b id="price">—</b>
+            <i id="priceNote">includes three fittings</i>
+          </div>
+        </div>
+      </div>
+
+      <figure class="band">
+        <div class="frame"><img id="swatchPhoto" alt="" loading="lazy" decoding="async" /></div>
+        <figcaption><span class="cap-rule" aria-hidden="true"></span><span id="swatchCaption"></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── 03 COLLECTION ────────────────────────────────────────── -->
+  <section class="section collection" id="collection">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="sec-index">03 — Collection</p>
+          <h2>Four house blocks</h2>
+        </div>
+        <p class="sec-lede">
+          Each one is a different argument about the shoulder. Any of them can be
+          cut in any cloth in the bunch; the hours are what they are.
+        </p>
+      </header>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ── THE HOUSE ────────────────────────────────────────────── -->
+  <section class="section house" id="house">
+    <div class="wrap house-grid">
+      <figure class="house-figure">
+        <div class="frame"><img id="benchPhoto" alt="" loading="lazy" decoding="async" /></div>
+        <figcaption><span class="cap-rule" aria-hidden="true"></span><span id="benchCaption"></span></figcaption>
+      </figure>
+      <div class="house-copy">
+        <p class="sec-index">The house</p>
+        <h2>Fourteen benches, one flight up</h2>
+        <p>
+          We are a small house. Fourteen cutters and tailors, a cutting room that
+          smells of chalk and steam, and a rule that whoever cuts your jacket is
+          the person who fits it. Nothing goes out that the cutter hasn’t had on
+          their own hands.
+        </p>
+        <p>
+          That’s slower than the alternative, and it’s the reason a jacket takes
+          eighty-four hours instead of eight. It’s also why we can take a coat back
+          apart five years from now and put it right.
+        </p>
+        <p class="sig">— Ada Meyrick, head cutter</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 FITTING ───────────────────────────────────────────── -->
+  <section class="section fitting" id="fitting">
+    <div class="wrap">
+      <header class="sec-head sec-head--split">
+        <div>
+          <p class="sec-index">04 — Fitting</p>
+          <h2>Book a fitting</h2>
+        </div>
+        <p class="sec-lede">
+          Rough measurements are enough to start — the block adapts as you type,
+          and we confirm everything by hand at the first appointment.
+        </p>
+      </header>
+
+      <div class="fit-grid">
+        <div class="panel fit-controls">
+          <header class="panel-head"><h3>Measurements</h3><span id="fitDrop">Drop 14</span></header>
+          <div id="metrics"></div>
+          <div class="fit-actions">
+            <button class="btn btn-solid" id="scanBtn">Draft the block</button>
+            <button class="btn btn-quiet" id="reserveBtn">Reserve a bench</button>
+          </div>
+        </div>
+
+        <figure class="panel fit-view">
+          <header class="panel-head"><h3>Your block</h3><span id="fitState">Idle</span></header>
+          <canvas id="mannequin"></canvas>
+          <figcaption class="fit-log" id="fitLog"></figcaption>
+        </figure>
+
+        <figure class="fit-figure">
+          <div class="frame"><img id="fitPhoto" alt="" loading="lazy" decoding="async" /></div>
+          <figcaption><span class="cap-rule" aria-hidden="true"></span><span id="fitCaption"></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <p class="brand-name">Sartor</p>
+        <p>14 Bench Lane, Nocturne District.<br />Cutting room open by appointment, 09:00–19:00.</p>
+        <p class="foot-clock">Local time <span id="footClock">--:--:--</span></p>
+      </div>
+      <nav aria-label="Atelier"><h4>Atelier</h4><a href="#anatomy">Anatomy</a><a href="#forge">Cloth library</a><a href="#collection">Collection</a></nav>
+      <nav aria-label="Visit"><h4>Visit</h4><a href="#fitting">Book a fitting</a><a href="#house">The house</a><a href="#top">Top</a></nav>
+      <div class="foot-credits">
+        <h4>Photography</h4>
+        <ul id="credits"></ul>
+      </div>
+    </div>
+    <p class="foot-fine">
+      © 1992–2026 Sartor. A fictional house, built as a design demonstration.
+      Photographs by their respective authors under the licences noted above.
+    </p>
+  </div>
+</footer>
+
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Quick navigation" hidden>
+  <div class="palette-box">
+    <div class="palette-input">
+      <input id="paletteInput" placeholder="Jump to a section, component or cloth…" autocomplete="off" spellcheck="false" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-list" id="paletteList"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>NOVA BREW — Orbital Beverage Synthesis Deck</title>
+<meta name="description" content="A holographic coffee synthesis console: tune extraction physics, milk matrices and flavour injectors, and watch the drink build in real time." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>☕</text></svg>">
+</head>
+<body>
+
+<canvas id="stars" class="bg-layer bg-stars" aria-hidden="true"></canvas>
+<div class="bg-layer bg-grid" aria-hidden="true"></div>
+<div class="bg-layer bg-beam" aria-hidden="true"></div>
+<div class="bg-layer scanlines" aria-hidden="true"></div>
+<div class="bg-layer vignette" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ══════════════════ HUD ══════════════════ -->
+<header class="hud">
+  <div class="hud-brand">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" class="m-ring"/>
+      <circle cx="20" cy="20" r="12" class="m-ring2"/>
+      <path d="M11 15h14a5 5 0 0 1 0 10h-1a8 8 0 0 1-13-3z" class="m-cup"/>
+      <path d="M25 17h2a3 3 0 0 1 0 6h-2" class="m-handle"/>
+      <line x1="20" y1="3" x2="20" y2="8" class="m-tick"/><line x1="20" y1="32" x2="20" y2="37" class="m-tick"/>
+    </svg>
+    <div class="brand-text">
+      <b>NOVA BREW</b>
+      <i>ORBITAL SYNTHESIS DECK <span class="ver">v4.2.1</span></i>
+    </div>
+  </div>
+
+  <div class="hud-metrics" id="hudMetrics">
+    <div class="metric" data-k="strength"><label>STRENGTH</label><b><span>0</span><i>%</i></b><span class="bar"><u></u></span></div>
+    <div class="metric" data-k="caffeine"><label>CAFFEINE</label><b><span>0</span><i>mg</i></b><span class="bar"><u></u></span></div>
+    <div class="metric" data-k="kcal"><label>ENERGY</label><b><span>0</span><i>kcal</i></b><span class="bar"><u></u></span></div>
+    <div class="metric" data-k="temp"><label>SERVE</label><b><span>0</span><i>°C</i></b><span class="bar"><u></u></span></div>
+    <div class="metric metric-price" data-k="price"><label>COST</label><b><i>$</i><span>0.00</span></b></div>
+  </div>
+
+  <div class="hud-actions">
+    <button class="hbtn" id="btnPresets" data-magnet><span class="hb-ico">◈</span>PRESETS</button>
+    <button class="hbtn" id="btnRandom" data-magnet><span class="hb-ico">⤫</span>RANDOM</button>
+    <button class="hbtn" id="btnAudio" aria-pressed="false" data-magnet><span class="hb-ico">♪</span>AUDIO</button>
+    <button class="hbtn ghost" id="btnHelp" aria-label="Keyboard shortcuts" data-magnet>?</button>
+  </div>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<nav class="rail" id="rail" aria-label="Deck stages"></nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero" data-stage data-title="ARRIVAL">
+  <div class="hero-wrap">
+    <div class="hero-copy">
+      <div class="eyebrow" data-reveal><span class="dot"></span>STATION 7 · GRAVITY 0.38g · QUEUE 03</div>
+      <h1 data-reveal>
+        <span class="l1">SYNTHESISE</span>
+        <span class="l2">YOUR <em>PERFECT</em></span>
+        <span class="l3">EXTRACTION</span>
+      </h1>
+      <p class="lede" data-reveal>
+        Nine variables. One vessel. Every knob you turn re-solves the extraction in real time —
+        pressure curves, thermal drift, foam expansion, flavour geometry. Scroll to build it.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <button class="btn primary" id="btnBegin" data-magnet>
+          <span>BEGIN SYNTHESIS</span><svg viewBox="0 0 24 24" class="arrow"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
+        </button>
+        <button class="btn ghost" id="btnSurprise" data-magnet><span>SURPRISE ME</span></button>
+      </div>
+      <div class="boot" data-reveal><div class="boot-head">SYSTEM LOG</div><div id="bootLog" class="boot-log"></div></div>
+    </div>
+
+    <div class="hero-stage" data-para="34">
+      <div class="hero-halo"></div>
+      <canvas id="heroCup" class="hero-cup"></canvas>
+      <div class="hero-tags">
+        <span class="tag t1">EXTRACTION 9.0 bar</span>
+        <span class="tag t2">93 °C</span>
+        <span class="tag t3">MICROFOAM 34%</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span>SCROLL TO CALIBRATE</div>
+</section>
+
+<!-- ══════════════════ LAB ══════════════════ -->
+<div class="lab">
+  <div class="lab-flow">
+
+    <!-- ░ BEAN CORE ░ -->
+    <section id="beans" data-stage data-title="BEAN CORE">
+      <div class="sec-head" data-reveal>
+        <span class="sec-idx">01</span>
+        <div><h2>BEAN CORE</h2><p>Select the substrate. Each lot carries its own flavour geometry and stimulant load.</p></div>
+      </div>
+      <div class="bean-grid" id="beanGrid" data-reveal></div>
+      <div class="bean-detail panel" id="beanDetail" data-reveal></div>
+    </section>
+
+    <!-- ░ EXTRACTION ░ -->
+    <section id="extraction" data-stage data-title="EXTRACTION">
+      <div class="sec-head" data-reveal>
+        <span class="sec-idx">02</span>
+        <div><h2>EXTRACTION CORE</h2><p>Grind resistance, pressure profile and thermal window. The console solves yield continuously.</p></div>
+      </div>
+
+      <div class="panel" data-reveal>
+        <div class="panel-bar"><b>GROUP HEAD</b><span class="pb-status" id="extStatus">SOLVING…</span></div>
+        <div class="knob-bank" id="knobBank"></div>
+        <div class="ext-lower">
+          <div class="scope-wrap">
+            <div class="mini-head">PRESSURE PROFILE <i id="scopeNote">pre-infusion → decline</i></div>
+            <canvas id="scope" class="scope"></canvas>
+          </div>
+          <div class="gauge-bank">
+            <div class="gauge-cell"><canvas data-gauge="quality"></canvas></div>
+            <div class="gauge-cell"><canvas data-gauge="yield"></canvas></div>
+            <div class="gauge-cell"><canvas data-gauge="risk"></canvas></div>
+          </div>
+        </div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+
+      <div class="panel split" data-reveal>
+        <div class="pane">
+          <div class="panel-bar"><b>FLAVOUR BIAS FIELD</b><span class="pb-status">2-AXIS</span></div>
+          <div id="xyMount"></div>
+        </div>
+        <div class="pane">
+          <div class="panel-bar"><b>SHOT MATRIX</b><span class="pb-status" id="doseNote">—</span></div>
+          <div id="shotMount" class="shot-mount"></div>
+          <ul class="readout" id="extReadout"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░ THERMAL MATRIX ░ -->
+    <section id="thermal" data-stage data-title="MILK MATRIX">
+      <div class="sec-head" data-reveal>
+        <span class="sec-idx">03</span>
+        <div><h2>THERMAL / MILK MATRIX</h2><p>Choose a lactic medium, then texture it. Foam expands at 1.9× — the vessel is watching.</p></div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="panel-bar"><b>MEDIUM</b><span class="pb-status" id="milkStatus">—</span></div>
+        <div id="milkMount"></div>
+        <div class="milk-stats" id="milkStats"></div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="panel-bar"><b>TEXTURE ENGINE</b><span class="pb-status">STEAM WAND 2</span></div>
+        <div class="slider-bank" id="milkSliders"></div>
+        <div class="foam-vis" id="foamVis"><div class="fv-track"><i class="fv-liquid"></i><i class="fv-foam"></i><i class="fv-ice"></i></div><div class="fv-legend"></div></div>
+      </div>
+    </section>
+
+    <!-- ░ INJECTORS ░ -->
+    <section id="injectors" data-stage data-title="INJECTORS">
+      <div class="sec-head" data-reveal>
+        <span class="sec-idx">04</span>
+        <div><h2>FLAVOUR INJECTORS</h2><p>Six calibrated lines. Dose in pumps — each one shifts the flavour polygon.</p></div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="panel-bar"><b>INJECTION MANIFOLD</b><span class="pb-status" id="syrupStatus">0 LINES ACTIVE</span></div>
+        <div class="stepper-bank" id="syrupBank"></div>
+        <div class="inject-foot">
+          <div class="ij-note">Injection alters the flavour polygon live — watch the FLAVOUR tab on the holo-stage.</div>
+          <button class="btn tiny ghost" id="btnPurge">PURGE ALL LINES</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░ VESSEL ░ -->
+    <section id="vessel" data-stage data-title="VESSEL">
+      <div class="sec-head" data-reveal>
+        <span class="sec-idx">05</span>
+        <div><h2>VESSEL &amp; FINISH</h2><p>Containment class, surface sigil, and the name burned into the sleeve.</p></div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="panel-bar"><b>CONTAINMENT CLASS</b><span class="pb-status" id="vesselStatus">—</span></div>
+        <div class="vessel-grid" id="vesselGrid"></div>
+      </div>
+      <div class="panel split" data-reveal>
+        <div class="pane">
+          <div class="panel-bar"><b>SURFACE SIGIL</b><span class="pb-status">FOAM ETCH</span></div>
+          <div id="artMount"></div>
+          <div class="art-note" id="artNote"></div>
+        </div>
+        <div class="pane">
+          <div class="panel-bar"><b>SLEEVE ENGRAVING</b><span class="pb-status">14 CHAR MAX</span></div>
+          <label class="engrave">
+            <input id="engrave" maxlength="14" value="GUEST-0x7F" spellcheck="false" aria-label="Sleeve engraving" />
+            <span class="eng-underline"></span>
+          </label>
+          <div class="sleeve-preview" id="sleevePreview"><span>NOVA BREW</span><b>GUEST-0x7F</b><i>ST-07 · Q03</i></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ░ STICKY HOLO STAGE ░ -->
+  <aside class="holo" id="holo">
+    <div class="holo-frame">
+      <div class="holo-bar">
+        <span class="hb-left"><i class="live"></i>HOLO-STAGE</span>
+        <span class="hb-right" id="holoStage">IDLE</span>
+      </div>
+      <div class="holo-canvas-wrap">
+        <canvas id="cup" class="cup-canvas" aria-label="Live beverage preview"></canvas>
+        <div class="holo-corner tl"></div><div class="holo-corner tr"></div>
+        <div class="holo-corner bl"></div><div class="holo-corner br"></div>
+        <div class="holo-hint">drag to rotate</div>
+        <div class="holo-badges" id="holoBadges"></div>
+      </div>
+
+      <div class="holo-tabs" role="tablist">
+        <button class="htab on" data-tab="flavour" role="tab" aria-selected="true">FLAVOUR</button>
+        <button class="htab" data-tab="curve" role="tab" aria-selected="false">CURVE</button>
+        <button class="htab" data-tab="data" role="tab" aria-selected="false">READOUT</button>
+      </div>
+      <div class="holo-panes">
+        <div class="hpane on" data-pane="flavour"><canvas id="radar" class="radar"></canvas></div>
+        <div class="hpane" data-pane="curve">
+          <canvas id="scope2" class="scope small"></canvas>
+          <div class="mini-gauges">
+            <div class="gauge-cell sm"><canvas data-gauge2="quality"></canvas></div>
+            <div class="gauge-cell sm"><canvas data-gauge2="yield"></canvas></div>
+            <div class="gauge-cell sm"><canvas data-gauge2="risk"></canvas></div>
+          </div>
+        </div>
+        <div class="hpane" data-pane="data"><ul class="readout dense" id="holoReadout"></ul></div>
+      </div>
+
+      <div class="holo-foot">
+        <button class="btn tiny" id="btnSave">SAVE</button>
+        <button class="btn tiny" id="btnShare">SHARE</button>
+        <button class="btn tiny ghost" id="btnReset">RESET</button>
+        <a class="btn tiny primary" href="#manifest" id="btnToManifest">MANIFEST ▸</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ══════════════════ MANIFEST ══════════════════ -->
+<section id="manifest" data-stage data-title="MANIFEST">
+  <div class="sec-head center" data-reveal>
+    <span class="sec-idx">06</span>
+    <div><h2>ORDER MANIFEST</h2><p>Final solve. Verify the build, then commit it to the group head.</p></div>
+  </div>
+
+  <div class="manifest-wrap">
+    <div class="receipt panel" data-reveal>
+      <div class="rc-head">
+        <div><b>NOVA BREW</b><i>STATION 7 · ORBITAL RING</i></div>
+        <div class="rc-code" id="rcCode">NB-------</div>
+      </div>
+      <ul class="rc-lines" id="rcLines"></ul>
+      <div class="rc-total">
+        <span>TOTAL</span><b id="rcTotal">$0.00</b>
+      </div>
+      <div class="rc-meta" id="rcMeta"></div>
+      <div class="rc-barcode" id="rcBarcode" aria-hidden="true"></div>
+    </div>
+
+    <div class="commit panel" data-reveal>
+      <div class="panel-bar"><b>COMMIT SEQUENCE</b><span class="pb-status" id="commitStatus">STANDBY</span></div>
+      <div class="commit-body">
+        <div class="commit-stats" id="commitStats"></div>
+        <button class="launch" id="btnLaunch" data-magnet>
+          <span class="lc-ring"></span>
+          <span class="lc-label">INITIATE SYNTHESIS</span>
+          <span class="lc-sub" id="lcSub">est. 0s</span>
+        </button>
+        <div class="commit-note">Simulated console. Nothing is ordered, charged, or brewed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div>NOVA BREW · SYNTHESIS DECK v4.2.1 · <span id="footClock">--:--:--</span></div>
+  <div class="foot-links"><span>0 backend calls</span><span>·</span><span>100% client-side</span><span>·</span><span>press <kbd>?</kbd> for controls</span></div>
+</footer>
+
+<!-- ══════════════════ OVERLAYS ══════════════════ -->
+<div class="drawer" id="presetDrawer" hidden>
+  <div class="drawer-inner">
+    <div class="drawer-head"><b>RECIPE PRESETS</b><button class="x" data-close>✕</button></div>
+    <div class="preset-list" id="presetList"></div>
+    <div class="drawer-head sub"><b>LOAD SHARE CODE</b></div>
+    <div class="code-row">
+      <input id="codeInput" placeholder="paste NB code…" spellcheck="false" aria-label="Share code"/>
+      <button class="btn tiny primary" id="btnLoadCode">LOAD</button>
+    </div>
+  </div>
+</div>
+
+<div class="drawer" id="helpDrawer" hidden>
+  <div class="drawer-inner">
+    <div class="drawer-head"><b>OPERATOR CONTROLS</b><button class="x" data-close>✕</button></div>
+    <ul class="help-list">
+      <li><kbd>drag</kbd> knobs vertically · <kbd>shift</kbd> for fine</li>
+      <li><kbd>wheel</kbd> over any control to nudge</li>
+      <li><kbd>←→↑↓</kbd> when focused · <kbd>Home</kbd>/<kbd>End</kbd> for limits</li>
+      <li><kbd>double-click</kbd> a knob to restore its default</li>
+      <li><kbd>drag</kbd> the holo-stage to rotate the vessel</li>
+      <li><kbd>R</kbd> randomise · <kbd>P</kbd> presets · <kbd>S</kbd> save · <kbd>M</kbd> audio</li>
+      <li><kbd>1</kbd>–<kbd>5</kbd> jump to a deck stage · <kbd>Esc</kbd> close panels</li>
+    </ul>
+  </div>
+</div>
+
+<div class="brewing" id="brewing" hidden>
+  <div class="bw-inner">
+    <canvas id="brewCup" class="bw-cup"></canvas>
+    <div class="bw-title" id="bwTitle">GRINDING</div>
+    <div class="bw-bar"><i id="bwBar"></i></div>
+    <ul class="bw-steps" id="bwSteps"></ul>
+    <div class="bw-done" id="bwDone" hidden>
+      <div class="bwd-check">✓</div>
+      <b>SYNTHESIS COMPLETE</b>
+      <p id="bwdLine">Collect at window 3.</p>
+      <button class="btn primary" id="btnBrewClose">RETURN TO DECK</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

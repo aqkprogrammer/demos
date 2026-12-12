@@ -1,0 +1,1 @@
+import{j as r,R as g,V as l}from"./index-KC192hrs.js";function x({products:i,priorityCount:d=0}){return r.jsx("ul",{className:"grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14",children:i.map((s,a)=>r.jsx(g,{as:"li",index:a%4,children:r.jsx(l,{product:s,priority:a<d})},s.id))})}export{x as P};

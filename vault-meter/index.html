@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0c14" />
+    <meta name="description" content="Vault: a password-strength meter where the strength is a lock that upgrades, from an open door to a bank vault." />
+    <link rel="icon" type="image/svg+xml" href="/demos/vault-meter/favicon.svg" />
+    <title>Vault · password strength</title>
+    <script type="module" crossorigin src="/demos/vault-meter/assets/index-DPnPlBoA.js"></script>
+    <link rel="stylesheet" crossorigin href="/demos/vault-meter/assets/index-DAbmTpzP.css">
+  </head>
+  <body>
+    <div class="stage">
+      <main class="window">
+        <header class="titlebar">
+          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h1 class="title"><span class="brand">VAULT</span><span class="tagline"> · how strong is that password, really?</span></h1>
+          <span class="url" aria-hidden="true">localhost / vault</span>
+          <button type="button" class="sound-btn" id="sound" aria-label="Sound" aria-pressed="true" title="Sound on">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z"/><path class="wave" d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="mute" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg>
+          </button>
+        </header>
+
+        <div class="content">
+          <section class="hero" aria-label="Introduction">
+            <p class="hero-line">Password meters are a green bar.</p>
+            <p class="hero-line hero-strong">This one's a vault.</p>
+          </section>
+
+          <section class="checker">
+            <div class="field-head">
+              <label for="pw" class="label">Password</label>
+              <button type="button" class="suggest" id="suggest">Suggest strong</button>
+            </div>
+            <div class="field">
+              <input
+                id="pw"
+                type="text"
+                placeholder="Start typing…"
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                aria-describedby="pw-hint"
+              />
+              <div class="field-actions">
+                <button type="button" class="icon-btn copy" id="copy" aria-label="Copy password" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg>
+                </button>
+                <button type="button" class="icon-btn eye" id="eye" aria-label="Hide password" aria-controls="pw" aria-pressed="false">
+                  <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+                  <svg class="eye-shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.8 17.8 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3.2 3.2 0 0 0 4.2 4.2"/></svg>
+                </button>
+              </div>
+            </div>
+            <p id="pw-hint" class="sr-only">Strength updates as you type. Nothing you type leaves this page.</p>
+
+            <div class="card" id="card" data-tier="0">
+              <div class="chip" id="chip"></div>
+              <div class="readout">
+                <div class="meter" id="meter" role="meter" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-valuetext="No lock at all">
+                  <span class="seg"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span>
+                </div>
+                <p class="roll tier-name" id="tier-name"><span>No lock at all</span></p>
+                <p class="roll crack" id="crack"><span>The door is standing open.</span></p>
+                <p class="bits"><span id="bits">0</span> bits of entropy</p>
+              </div>
+            </div>
+            <p class="sr-only" id="announce" aria-live="polite" aria-atomic="true"></p>
+          </section>
+
+          <section class="hood" aria-labelledby="hood-title">
+            <header class="hood-head">
+              <span class="dot" aria-hidden="true"></span>
+              <h2 id="hood-title">score.js</h2>
+              <span class="hood-sub">how the bits add up</span>
+            </header>
+            <div class="hood-body">
+              <div class="row">
+                <span class="k">pool</span>
+                <ul class="pool" id="pool" aria-label="Character classes used"></ul>
+              </div>
+              <div class="row">
+                <span class="k">raw</span>
+                <code id="raw" class="v">0 × log2(0) = 0 bits</code>
+              </div>
+              <div class="row">
+                <span class="k">patterns</span>
+                <ul class="pens" id="pens"><li class="none">nothing to penalise yet</li></ul>
+              </div>
+              <div class="row">
+                <span class="k">attack</span>
+                <code id="attack" class="v">2^(bits−1) guesses ÷ 10¹⁰/s</code>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="foot">
+          <span>Inspired by <a href="https://www.instagram.com/_code_and_chill_/" target="_blank" rel="noopener noreferrer">@_code_and_chill_</a></span>
+          <span class="foot-sep" aria-hidden="true">·</span>
+          <span>Nothing you type leaves this page.</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

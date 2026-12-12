@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bihar Tourism AI – Pilot Pitch</title>
+<style>
+:root{--dark:#2b1a10;--cream:#fbf5e9;--sand:#f1e6cf;--accent:#c2410c;--gold:#e0a030;--ink:#2b1a10;--mute:#6b5848}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#120b06;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;padding:120px 128px 150px;opacity:0;visibility:hidden;transition:opacity .5s,transform .5s;transform:translateX(40px);display:flex;flex-direction:column}
+.slide.on{opacity:1;visibility:visible;transform:none}.slide.out{transform:translateX(-40px)}
+.dark{background:var(--dark);color:#f6eedd}.cream{background:var(--cream);color:var(--ink)}.sand{background:var(--sand);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-weight:600}
+.eyebrow{font-size:26px;font-weight:700;letter-spacing:.16em;color:var(--accent);margin-bottom:22px}.dark .eyebrow{color:var(--gold)}
+.title{font-size:74px;line-height:1.1;margin-bottom:52px;max-width:1500px}
+.lead{font-size:36px;line-height:1.4;margin:0}.mute{color:var(--mute)}.dark .mute{color:#cdbba0}
+.cards{display:flex;gap:30px}.card{flex:1;background:#fffdf8;border:2px solid #e5d6b8;border-radius:22px;padding:40px}.dark .card{background:#3a2518;border-color:#5a3c27}
+.card h3{font-size:46px;margin:0 0 14px}.card p{font-size:29px;line-height:1.4;margin:0}.num{font-size:26px;font-weight:700;color:var(--accent);margin-bottom:10px!important}
+.flow{display:flex;gap:18px;align-items:center}.step{flex:1;background:#fffdf8;border:2px solid #e5d6b8;border-radius:22px;padding:34px;min-height:260px}.step h3{font-size:38px;margin:0 0 10px}.step p{font-size:27px;line-height:1.4;margin:0}.arrow{font-size:54px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:32px}th,td{padding:22px 18px;border-bottom:2px solid #d9c9a8;text-align:left}th{color:var(--accent);font-size:26px;letter-spacing:.1em}
+.foot{position:absolute;left:128px;right:128px;bottom:56px;font-size:24px;color:#8a7664;display:flex;justify-content:space-between}.dark .foot{color:#b9a68c}
+.cover{background:linear-gradient(160deg,#3a1d10 0%,#7c2d12 55%,#d9803a 100%);color:#fff7e6;justify-content:center}
+.cover h1{font-size:150px;line-height:1;margin-bottom:34px}.cover h1 span{background:linear-gradient(90deg,#ffd27a,#ff9a55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sun{position:absolute;right:140px;top:140px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#ffe7a8,#f0a14b 60%,transparent 70%);opacity:.8}
+.btn{display:inline-block;margin-top:46px;background:linear-gradient(90deg,#ff9a55,#e0a030);color:#2b1a10;padding:22px 38px;border-radius:16px;font-size:30px;font-weight:700;text-decoration:none}
+.demo{display:flex;flex-direction:column;padding:70px 90px 110px}
+.laptop{flex:1;border:14px solid #1c120b;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 30px 70px #0008}.laptop iframe{width:100%;height:100%;border:0;background:#fbf5e9}
+.demo .bar{display:flex;align-items:center;gap:24px;margin-bottom:22px;color:#f6eedd}.demo h2{font-size:52px}.demo .tip{font-size:24px;color:#cdbba0;margin-left:auto}
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;z-index:9;background:linear-gradient(transparent,#000a)}
+#ui button{border:1px solid #ffffff44;background:#ffffff1c;color:#fff;border-radius:10px;padding:8px 16px;font:inherit;cursor:pointer}#ui span{color:#ddd;font-size:14px;min-width:60px;text-align:center}
+#ui a{color:#ffd27a;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide cover on">
+  <div class="sun"></div>
+  <div class="eyebrow" style="color:#ffd27a">INNOVAITH SOLUTIONS · PILOT PROPOSAL</div>
+  <h1>Bihar <span>Tourism AI</span></h1>
+  <p class="lead" style="max-width:1300px">Discover, experience and explore: a 90-day Smart Buddhist Circuit pilot across Bodh Gaya, Rajgir and Nalanda.</p>
+  <div><a class="btn" href="#4" onclick="go(3);return false">▶ Jump to the live demo</a></div>
+</section>
+
+<section class="slide cream">
+  <div class="eyebrow">THE GAP</div>
+  <h2 class="title">Bihar’s heritage is world-class. The visitor journey is not yet connected.</h2>
+  <div class="cards">
+    <div class="card"><p class="num">01</p><h3>Fragmented information</h3><p>Timings, history and transport sit in different places, in limited languages.</p></div>
+    <div class="card"><p class="num">02</p><h3>Limited digital engagement</h3><p>Visitors rely on guesswork on site, with little to carry home.</p></div>
+    <div class="card"><p class="num">03</p><h3>No usage insight</h3><p>Authorities lack a clear view of what visitors ask, need and complain about.</p></div>
+  </div>
+  <div class="foot"><span>Concerns echo the Tourism Department’s published Expression of Interest and Tourism Policy 2023.</span></div>
+</section>
+
+<section class="slide sand">
+  <div class="eyebrow">THE PROPOSAL</div>
+  <h2 class="title">One AI layer, four experiences, built on Bihar Tourism’s existing services.</h2>
+  <div class="cards">
+    <div class="card"><p class="num">PLAN</p><h3>AI Trip Planner</h3><p>Describe the trip in your own words. Get a day-by-day plan with a route.</p></div>
+    <div class="card"><p class="num">ASK</p><h3>Multilingual Guide</h3><p>24/7 answers by text or voice in Hindi, English and Japanese.</p></div>
+    <div class="card"><p class="num">LISTEN</p><h3>QR Heritage Narration</h3><p>Scan at a monument, hear its story in your language.</p></div>
+    <div class="card"><p class="num">SEE</p><h3>Authority Live View</h3><p>What visitors ask, where, and in which language.</p></div>
+  </div>
+</section>
+
+<section class="slide dark demo" id="demoSlide">
+  <div class="bar"><div><div class="eyebrow" style="margin:0 0 6px">LIVE DEMO</div><h2>Try it now. This is the real app.</h2></div><div class="tip">Click inside the demo to use it · click outside it, then use ← → to move on</div></div>
+  <div class="laptop"><iframe data-src="/demos/bihar-tourism-ai/?embed=1" title="Live Bihar Tourism AI demo" allow="microphone; autoplay"></iframe></div>
+</section>
+
+<section class="slide cream">
+  <div class="eyebrow">HOW IT WORKS</div>
+  <h2 class="title">Answers come from verified content, never from guesswork.</h2>
+  <div class="flow">
+    <div class="step"><h3>Verified content</h3><p>Site history and visitor rules reviewed by Tourism Dept and ASI experts.</p></div><div class="arrow">→</div>
+    <div class="step"><h3>AI layer</h3><p>Claude with retrieval, multilingual text and voice.</p></div><div class="arrow">→</div>
+    <div class="step"><h3>Channels</h3><p>Website, WhatsApp and QR codes at the sites.</p></div><div class="arrow">→</div>
+    <div class="step"><h3>Insights</h3><p>Dashboard for questions, languages and complaints.</p></div>
+  </div>
+  <div class="foot"><span>Anything unverified, such as live prices or timings, is referred to the official source.</span></div>
+</section>
+
+<section class="slide sand">
+  <div class="eyebrow">90-DAY PLAN</div>
+  <h2 class="title">From content to field pilot in 13 weeks.</h2>
+  <table><tr><th style="width:18%">WEEKS</th><th>DELIVERABLE</th></tr>
+  <tr><td>1–3</td><td>Verified knowledge base and language scope, reviewed with Tourism Dept and ASI experts</td></tr>
+  <tr><td>4–8</td><td>AI guide on web and WhatsApp, plus the AI trip planner</td></tr>
+  <tr><td>9–10</td><td>QR heritage narration at pilot sites</td></tr>
+  <tr><td>11–13</td><td>Authority dashboard, field pilot, feedback and handover report</td></tr></table>
+  <div class="foot"><span>Pilot sites: Mahabodhi Temple complex, Rajgir, Nalanda.</span></div>
+</section>
+
+<section class="slide cream">
+  <div class="eyebrow">INVESTMENT</div>
+  <h2 class="title">Start small, prove value, then scale.</h2>
+  <table><tr><th style="width:26%">PHASE</th><th>SCOPE</th><th style="width:24%">INDICATIVE</th></tr>
+  <tr><td>1 · MVP</td><td>Multilingual guide, curated destination data, AI trip planner</td><td>₹8–15 lakh</td></tr>
+  <tr><td>2 · Smart Tourism</td><td>Voice, WhatsApp, QR heritage guides, analytics</td><td>₹20–40 lakh</td></tr>
+  <tr><td>3 · Integrated</td><td>More destinations, booking integrations, administration</td><td>₹50 lakh–1 crore+</td></tr></table>
+  <div class="foot"><span>Preliminary planning estimates, not a quotation. Subject to scope, content licensing, infrastructure and procurement route.</span></div>
+</section>
+
+<section class="slide dark">
+  <div class="eyebrow">NEXT STEPS</div>
+  <h2 class="title">Built for trust, ready to start with your approval.</h2>
+  <div class="cards">
+    <div class="card"><h3>Verified only</h3><p>Heritage content is expert-reviewed before it goes live.</p></div>
+    <div class="card"><h3>Human escalation</h3><p>Safety and complaints route to authorised officers.</p></div>
+    <div class="card"><h3>Data governance</h3><p>Hosting and data handling follow government requirements.</p></div>
+  </div>
+  <p class="lead" style="margin-top:52px">Ask: a working session with the Tourism Department to confirm pilot scope, content access and the procurement route.</p>
+</section>
+
+</div>
+<div id="ui"><button onclick="go(i-1)">←</button><span id="pg"></span><button onclick="go(i+1)">→</button><button onclick="fs()">⛶ Fullscreen</button><a href="/demos/bihar-tourism-ai/">Open full demo ↗</a></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');let i=0;
+function fit(){const s=Math.min(innerWidth/1920,(innerHeight-46)/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>{s.classList.toggle('on',k===n);s.classList.toggle('out',k<n)});i=n;document.getElementById('pg').textContent=(n+1)+' / '+slides.length;history.replaceState(null,'','#'+(n+1));
+  const f=document.querySelector('#demoSlide iframe');if(n===3&&!f.src)f.src=f.dataset.src}
+function fs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+addEventListener('resize',fit);addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);else if(e.key==='f')fs()});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>

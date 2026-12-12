@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bihar Tourism AI – Live Pilot Demo</title>
+<style>
+:root{--bg:#fbf5e9;--card:#fffdf8;--ink:#2b1a10;--mute:#7a6652;--accent:#c2410c;--accent2:#e0a030;--line:#ecdfc7;--deep:#3a1d10;--glass:#fbf5e9cc;--shadow:0 10px 30px #3a1d1014}
+@media (prefers-color-scheme:dark){:root{--bg:#150e08;--card:#21170e;--ink:#f6eedd;--mute:#b6a38c;--accent:#f08a4b;--line:#3b2d1f;--deep:#0d0805;--glass:#150e08cc;--shadow:0 10px 30px #0006}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans JP","Noto Sans Devanagari",sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman","Noto Serif JP",serif}
+button{font:inherit;cursor:pointer}a{color:var(--accent)}
+.note{font-size:13px;color:var(--mute)}.hide{display:none!important}
+.wrap{max-width:1140px;margin:auto;padding:0 18px;position:relative;z-index:2}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff7e6;min-height:430px;display:flex;align-items:flex-end;background:#3a1d10}
+.hero .art{position:absolute;inset:0;width:100%;height:100%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05) translateX(-1%)}to{transform:scale(1.15) translateX(1%)}}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#3a1d1033 0%,#2b1a10dd 85%);z-index:1}
+.hero .wrap{padding-bottom:34px;padding-top:70px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:#ffffff1f;border:1px solid #ffffff30;padding:5px 12px;border-radius:99px;backdrop-filter:blur(6px)}
+.live{font-size:11px;padding:1px 8px;border-radius:99px;background:#ffffff26;letter-spacing:0;text-transform:none}.live.on{background:#2f9e5f}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:14px 0 10px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#ffd27a,#ff9a55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0 0 18px;font-size:18px;max-width:640px;opacity:.9}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;display:inline-block;transition:.2s}
+.btn.p{background:linear-gradient(90deg,#ff9a55,#e0a030);color:#2b1a10}.btn.g{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;backdrop-filter:blur(6px)}
+.btn:hover{transform:translateY(-2px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding-top:10px;padding-bottom:10px}
+.tab,.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;transition:.2s}
+.tab:hover,.chip:hover{border-color:var(--accent)}
+.tab.on,.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sp{flex:1}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;padding:18px 18px 6px;max-width:1140px;margin:auto;scroll-snap-type:x mandatory}
+.gc{flex:0 0 210px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;box-shadow:var(--shadow);transition:.25s;border:0;padding:0;text-align:left;color:#fff;background:none}
+.gc:hover{transform:translateY(-5px) rotate(-.5deg)}.gc .art{width:100%;height:130px;display:block}
+.gc div{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 9px;background:linear-gradient(transparent,#2b1a10dd);font-weight:600}
+.gc small{display:block;font-weight:400;opacity:.8;font-size:12px}
+main{max-width:1140px;margin:auto;padding:14px 18px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.go{background:linear-gradient(90deg,var(--accent),#e0742c);color:#fff;border:0;padding:11px 20px;border-radius:12px;font-weight:600;transition:.2s}
+.go:hover{transform:translateY(-1px);box-shadow:0 6px 16px #c2410c44}.go.alt{background:var(--card);color:var(--accent);border:1px solid var(--accent)}
+textarea,input[type=text]{font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--accent2)}
+/* AI workbench */
+.ai-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}.spark{color:var(--accent2);font-size:20px;animation:spin 3s linear infinite}
+@keyframes spin{50%{transform:scale(1.3) rotate(180deg)}to{transform:rotate(360deg)}}
+.stages{list-style:none;margin:0;padding:0}.stages li{display:flex;gap:10px;align-items:center;padding:4px 0;color:var(--mute);font-size:15px}
+.stages i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.stages li.act{color:var(--ink)}.stages li.act i{border-color:var(--accent);border-top-color:transparent;animation:rot .8s linear infinite}
+.stages li.done{color:var(--ink)}.stages li.done i{background:var(--accent);border-color:var(--accent);position:relative}.stages li.done i:after{content:"✓";color:#fff;font-size:10px;position:absolute;inset:0;display:grid;place-items:center}
+@keyframes rot{to{transform:rotate(360deg)}}
+.chips span{display:inline-block;margin:4px 6px 0 0;padding:3px 12px;border-radius:99px;background:linear-gradient(90deg,#e0a03033,#c2410c22);border:1px solid var(--accent2);font-size:13px;animation:pop .4s backwards}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.rsn{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}.rsn li{animation:up .4s backwards;margin:3px 0}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+/* day cards */
+.dcard{display:flex;gap:0;margin-top:14px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);animation:up .5s backwards}
+.dart{flex:0 0 150px;position:relative}.dart .art{position:absolute;inset:0;width:100%;height:100%}
+.dbody{padding:14px 16px}.dno{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.dbody h3{margin:2px 0 4px;font-size:20px}.dbody .why{margin:0 0 6px;color:var(--mute);font-size:14px}.dbody ul{margin:0;padding-left:0;list-style:none;font-size:14px}.dbody li{margin:3px 0}.dbody li b{color:var(--accent)}
+@media(max-width:560px){.dart{flex-basis:90px}}
+.tips{margin-top:14px;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,#e0a03022,transparent);border-left:4px solid var(--accent2);font-size:14px;animation:up .5s backwards}
+/* map */
+.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#f6ead0,#efe0bd);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.map{background:linear-gradient(180deg,#2a1e12,#1d140c)}}
+.map svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node circle.d{fill:var(--accent);stroke:#fff;stroke-width:3;transition:.2s}.node:hover circle.d{r:15}
+.node text{font:600 15px system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.node.sel circle.d{fill:var(--deep)}
+.ring{fill:none;stroke:var(--accent);stroke-width:2;animation:ring 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{transform:scale(.6);opacity:.7}to{transform:scale(2.3);opacity:0}}
+#route{fill:none;stroke:var(--accent2);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.badge{font:700 13px system-ui;fill:#fff}
+.side{margin-top:14px;overflow:hidden;padding:0}.side .art{width:100%;height:150px;display:block}.side .in{padding:14px 18px}
+.hl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.hl span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-size:13px}
+/* chat */
+.chat{height:400px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px}
+.m{max-width:86%;padding:10px 14px;border-radius:16px;animation:up .3s backwards}.u{align-self:flex-end;background:linear-gradient(90deg,var(--accent),#e0742c);color:#fff}.b{background:var(--bg);border:1px solid var(--line)}
+.src{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.src span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:0 9px;color:var(--mute)}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin:0 2px;animation:bl 1s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes bl{50%{opacity:.2}}
+.mic.rec{background:#b91c1c;color:#fff;border-color:#b91c1c}
+/* phone */
+.phone{width:290px;margin:auto;border:10px solid #1c120b;border-radius:40px;background:var(--card);overflow:hidden;box-shadow:0 24px 50px #0005}
+.screen{min-height:570px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.cam{height:230px;border-radius:16px;background:repeating-linear-gradient(45deg,#2a2018,#2a2018 10px,#33281d 10px,#33281d 20px);position:relative;overflow:hidden;display:grid;place-items:center}
+.scan{position:absolute;left:0;right:0;height:3px;background:#4ade80;box-shadow:0 0 16px #4ade80;top:0;display:none}.scanning .scan{display:block;animation:sc 1.1s ease-in-out infinite alternate}@keyframes sc{to{top:calc(100% - 3px)}}
+.qrbox{width:120px;height:120px;border:3px solid #fff;border-radius:10px;background:#fff;display:grid;grid-template-columns:repeat(12,1fr);padding:4px}.qrbox i{background:#000}.qrbox i.w{background:#fff}
+.story p{margin:0;line-height:1.6}.story .s{opacity:.4;transition:.3s}.story .s.on{opacity:1;background:#e0a03033;border-radius:4px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.phone .art{width:100%;height:110px;display:block;border-radius:14px}
+/* dashboard */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.tile b{display:block;font-size:38px;line-height:1.1;font-family:Georgia,serif;color:var(--accent)}.tile span{color:var(--mute);font-size:13px}
+.hb{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:14px}.hb em{flex:0 0 90px;font-style:normal}.hb .bar{flex:1;height:10px}.hb .bar i{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.feed{max-height:250px;overflow:auto;font-size:14px}.feed div{padding:6px 0;border-bottom:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+img.art{object-fit:cover;display:block;background:#e8d9bb}
+body.embed .hero,body.embed .gal,body.embed .deck-link{display:none}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div id="heroart"></div>
+  <div class="wrap">
+    <span class="kicker">Innovaith Solutions · Pilot prototype <span class="live" id="live">offline mode</span></span>
+    <h1>Bihar, <span>explained by AI</span>.</h1>
+    <p id="sub"></p>
+    <div class="cta"><a class="btn p" href="#plan" onclick="setTab(0)">✨ Plan a trip with AI</a><a class="btn g deck-link" href="/demos/bihar-tourism-ai/deck.html">▶ Open the pitch deck</a></div>
+  </div>
+</header>
+<div class="gal" id="gal"></div>
+<nav id="plan"><div class="wrap" id="tabs"></div></nav>
+<main>
+ <section id="v0"></section><section id="v1" class="hide"></section><section id="v2" class="hide"></section><section id="v3" class="hide"></section><section id="v4" class="hide"></section>
+ <p class="note" id="credits" style="margin-top:26px"></p>
+</main>
+
+<script>
+if(location.search.includes('embed'))document.body.classList.add('embed');
+/* ================= DATA ================= */
+const L={en:'English',hi:'हिन्दी',ja:'日本語'},VOICE={en:'en-IN',hi:'hi-IN',ja:'ja-JP'};
+const S={
+ bodhgaya:{lat:24.6961,lng:84.9911,name:{en:'Bodh Gaya',hi:'बोधगया',ja:'ボードガヤ'},tag:'Place of enlightenment',
+  blurb:{en:'The place where Prince Siddhartha attained enlightenment under the Bodhi tree. The Mahabodhi Temple Complex is a UNESCO World Heritage Site and the holiest site in Buddhism.',
+   hi:'यह वह स्थान है जहाँ राजकुमार सिद्धार्थ को बोधि वृक्ष के नीचे ज्ञान प्राप्त हुआ। महाबोधि मंदिर परिसर यूनेस्को विश्व धरोहर स्थल है और बौद्ध धर्म का सबसे पवित्र स्थल है।',
+   ja:'シッダールタ王子が菩提樹の下で悟りを開いた場所です。マハーボーディ寺院群はユネスコ世界遺産であり、仏教で最も神聖な聖地です。'},
+  hl:['Mahabodhi Temple','Bodhi Tree','Great Buddha Statue','International monasteries']},
+ rajgir:{lat:25.0287,lng:85.4208,name:{en:'Rajgir',hi:'राजगीर',ja:'ラージギル'},tag:'Hills & hot springs',
+  blurb:{en:'Ancient capital of Magadha, closely linked with the Buddha, who taught here often. Hills, hot springs and the Vishwa Shanti Stupa make it a rich day of heritage and views.',
+   hi:'मगध की प्राचीन राजधानी, जिसका बुद्ध से गहरा संबंध है; उन्होंने यहाँ कई बार उपदेश दिए। पहाड़ियाँ, गर्म जल-कुंड और विश्व शांति स्तूप इसे विरासत और प्राकृतिक दृश्यों का सुंदर पड़ाव बनाते हैं।',
+   ja:'マガダ国の古都で、仏陀が何度も説法を行った地として知られます。丘陵、温泉、世界平和仏塔があり、歴史と景観を楽しめます。'},
+  hl:['Vishwa Shanti Stupa','Griddhakuta (Vulture Peak)','Venuvana','Hot springs']},
+ nalanda:{lat:25.1366,lng:85.4438,name:{en:'Nalanda',hi:'नालंदा',ja:'ナーランダー'},tag:'Ancient university',
+  blurb:{en:'Ruins of Nalanda Mahavihara, one of the world’s earliest residential universities, which drew scholars from across Asia. A UNESCO World Heritage Site.',
+   hi:'नालंदा महाविहार के अवशेष, जो दुनिया के शुरुआती आवासीय विश्वविद्यालयों में से एक था और जहाँ पूरे एशिया से विद्वान आते थे। यह यूनेस्को विश्व धरोहर स्थल है।',
+   ja:'世界最古級の全寮制大学のひとつ、ナーランダー僧院の遺跡です。アジア各地から学者が集まりました。ユネスコ世界遺産です。'},
+  hl:['Nalanda Mahavihara ruins','Archaeological Museum','Nalanda University (modern)']},
+ vaishali:{lat:25.9994,lng:85.1297,name:{en:'Vaishali',hi:'वैशाली',ja:'ヴァイシャーリー'},tag:'Ashokan pillar',
+  blurb:{en:'An ancient city associated with early republican traditions and with the Buddha’s last sermon. Visit the Ashokan Pillar and the sacred coronation tank.',
+   hi:'प्राचीन नगर, जो आरंभिक गणतंत्रीय परंपरा और बुद्ध के अंतिम उपदेश से जुड़ा है। यहाँ अशोक स्तंभ और पवित्र अभिषेक पुष्करणी देखें।',
+   ja:'初期の共和制の伝統と、仏陀の最後の説法に結びつく古代都市です。アショーカ王の石柱と聖なる戴冠の池を訪ねましょう。'},
+  hl:['Ashokan Pillar (Kolhua)','Abhishek Pushkarni','Buddha Stupa']},
+ patna:{lat:25.6102,lng:85.2109,name:{en:'Patna',hi:'पटना',ja:'パトナ'},tag:'Gateway & Patna Sahib',
+  blurb:{en:'The state capital and gateway to Bihar. Home to Takht Sri Harmandir Ji Patna Sahib, the birthplace of Guru Gobind Singh, plus museums and Ganga-side heritage.',
+   hi:'राज्य की राजधानी और बिहार का प्रवेश द्वार। यहाँ गुरु गोबिंद सिंह जी की जन्मस्थली तख्त श्री हरमंदिर जी पटना साहिब, संग्रहालय और गंगा तट की विरासत है।',
+   ja:'ビハール州の州都で玄関口です。グル・ゴービンド・シンの生誕地タクト・シュリー・ハルマンディル・パトナ・サーヒブや博物館があります。'},
+  hl:['Takht Sri Patna Sahib','Patna Museum','Golghar','Ganga ghats']}
+};
+const DIST={'bodhgaya-rajgir':80,'rajgir-nalanda':15,'nalanda-vaishali':120,'vaishali-patna':55,'bodhgaya-patna':105,'nalanda-patna':90};
+const dist=(a,b)=>DIST[a+'-'+b]||DIST[b+'-'+a];
+const THEMES={buddhist:['bodhgaya','rajgir','nalanda','vaishali','patna'],history:['nalanda','rajgir','bodhgaya','patna','vaishali'],spiritual:['patna','vaishali','nalanda','rajgir','bodhgaya']};
+const TN={buddhist:{en:'Buddhist heritage',hi:'बौद्ध विरासत',ja:'仏教遺跡'},history:{en:'history & archaeology',hi:'इतिहास',ja:'歴史'},spiritual:{en:'spiritual & pilgrimage',hi:'तीर्थ',ja:'巡礼'}};
+const T={
+ tabs:{en:['AI Trip Planner','AI Guide','Scan at the monument','Authority live view','90-day pilot'],hi:['AI यात्रा योजना','AI गाइड','स्मारक पर स्कैन','प्राधिकरण लाइव व्यू','90-दिन पायलट'],ja:['AI旅行プランナー','AIガイド','遺跡でスキャン','管理ライブビュー','90日パイロット']},
+ sub:{en:'Tell it how you want to travel. It plans a verified, multilingual journey through Bodh Gaya, Rajgir, Nalanda and beyond.',hi:'बताइए आप कैसे घूमना चाहते हैं। AI बोधगया, राजगीर, नालंदा और आगे की सत्यापित यात्रा बनाएगा।',ja:'ご希望の旅のスタイルを入力すると、ボードガヤ、ラージギル、ナーランダーなどの旅程をAIが作成します。'},
+ ph:{en:'Describe your trip… e.g. “4 days, family with a grandmother who can’t climb much, vegetarian, love Buddhist history”',hi:'अपनी यात्रा बताएँ… जैसे “4 दिन, परिवार, दादी ज़्यादा चढ़ नहीं सकतीं, शाकाहारी, बौद्ध इतिहास पसंद”',ja:'旅行のご希望を入力… 例「4日間、祖母は坂道が苦手、ベジタリアン、仏教の歴史が好き」'},
+ ex:{en:['4 days, family with a grandmother who can’t climb much, vegetarian','2 days for a history lover who wants Nalanda and Rajgir','5 days spiritual trip: Sikh and Buddhist sites'],hi:['4 दिन, दादी के साथ परिवार, कम चढ़ाई, शाकाहारी','इतिहास प्रेमी के लिए 2 दिन: नालंदा और राजगीर','5 दिन की आध्यात्मिक यात्रा: सिख और बौद्ध स्थल'],ja:['4日間、坂道が苦手な祖母と家族旅行、ベジタリアン','歴史好きのための2日間：ナーランダーとラージギル','5日間の巡礼旅：シク教と仏教の聖地']},
+ gen:{en:'✨ Plan with AI',hi:'✨ AI से योजना बनाएँ',ja:'✨ AIでプラン作成'},
+ map:{en:'Open map',hi:'नक्शा खोलें',ja:'地図を開く'},
+ ask:{en:'Ask about any site…',hi:'किसी भी स्थल के बारे में पूछें…',ja:'観光地について質問…'},send:{en:'Ask',hi:'पूछें',ja:'送信'},
+ hello:{en:'Namaste! I am your Bihar guide. Ask about Bodh Gaya, Rajgir, Nalanda, Vaishali or Patna.',hi:'नमस्ते! मैं आपका बिहार गाइड हूँ। बोधगया, राजगीर, नालंदा, वैशाली या पटना के बारे में पूछें।',ja:'ナマステ！ビハールのAIガイドです。ボードガヤ、ラージギル、ナーランダー、ヴァイシャーリー、パトナについて質問してください。'},
+ unk:{en:'I can help with Bodh Gaya, Rajgir, Nalanda, Vaishali and Patna. Try “Tell me about Nalanda”.',hi:'मैं बोधगया, राजगीर, नालंदा, वैशाली और पटना में मदद कर सकता हूँ।',ja:'ボードガヤ、ラージギル、ナーランダー、ヴァイシャーリー、パトナについてお答えします。'},
+ transport:{en:'Nearest airports are Gaya (for Bodh Gaya and Rajgir) and Patna. Taxis and state transport connect the sites; verified live options will come from Bihar Tourism data.',hi:'निकटतम हवाई अड्डे गया और पटना हैं। स्थलों के बीच टैक्सी और राज्य परिवहन उपलब्ध हैं।',ja:'最寄り空港はガヤーとパトナです。各地間はタクシーや州営交通で移動できます。'},
+ chips:{en:['Tell me about Nalanda','How do I get from Bodh Gaya to Rajgir?','What is special about Vaishali?'],hi:['नालंदा के बारे में बताएँ','बोधगया से राजगीर कैसे जाएँ?','वैशाली क्यों खास है?'],ja:['ナーランダーについて教えて','ボードガヤからラージギルへの行き方は？','ヴァイシャーリーの魅力は？']},
+ scan:{en:'Scan QR code',hi:'QR स्कैन करें',ja:'QRをスキャン'},point:{en:'Point at the QR plaque',hi:'QR पट्टिका की ओर करें',ja:'QRプレートにかざす'},listen:{en:'Listen',hi:'सुनें',ja:'再生'},
+ morning:{en:'Morning',hi:'सुबह',ja:'午前'},afternoon:{en:'Afternoon',hi:'दोपहर',ja:'午後'},evening:{en:'Evening',hi:'शाम',ja:'夕方'},day:{en:'Day',hi:'दिन',ja:'日目'}
+};
+const ALIAS={bodhgaya:['bodh','gaya','mahabodhi','बोधगया','ボードガヤ','菩提'],rajgir:['rajgir','राजगीर','ラージギル'],nalanda:['nalanda','नालंदा','ナーランダー','ナランダ'],vaishali:['vaishali','वैशाली','ヴァイシャーリー'],patna:['patna','पटना','パトナ','sahib']};
+let lang='en',tab=0,LIVE=false,hist=[],seq=[];
+const $=id=>document.getElementById(id),t=k=>T[k][lang],sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ================= ILLUSTRATIONS (original SVG art, no external images) ================= */
+let artN=0;const D='#3a1d10';
+const PAL={bodhgaya:['#fcd9a0','#f08a4b'],rajgir:['#cfe9d8','#6fb59a'],nalanda:['#f6d6a8','#d9803a'],vaishali:['#d3e3f2','#8fb3d6'],patna:['#f7c9b0','#c2573a']};
+function artSvg(id,cls=''){
+  const n=++artN,[c1,c2]=PAL[id];let sh='';
+  if(id==='bodhgaya')sh=`<rect y="205" width="400" height="35" fill="${D}"/><polygon points="155,205 160,150 172,128 180,100 188,70 196,38 204,38 212,70 220,100 228,128 240,150 245,205" fill="${D}"/><rect x="146" y="118" width="9" height="46" fill="${D}"/><rect x="245" y="118" width="9" height="46" fill="${D}"/><rect x="168" y="96" width="7" height="30" fill="${D}"/><rect x="225" y="96" width="7" height="30" fill="${D}"/><circle cx="200" cy="32" r="6" fill="#e0a030"/><circle cx="312" cy="165" r="30" fill="#2f5a3a"/><circle cx="338" cy="182" r="22" fill="#2f5a3a"/><circle cx="288" cy="182" r="20" fill="#2f5a3a"/><rect x="314" y="180" width="8" height="26" fill="${D}"/>`;
+  if(id==='rajgir')sh=`<polygon points="0,205 70,130 140,175 230,108 320,175 400,140 400,240 0,240" fill="#3d6b55"/><polygon points="0,225 120,170 250,215 400,175 400,240 0,240" fill="${D}"/><path d="M212,110 a18,18 0 0 1 36,0z" fill="#fff6dc"/><rect x="228" y="82" width="4" height="12" fill="#fff6dc"/><rect x="224" y="94" width="12" height="4" fill="#fff6dc"/>`;
+  if(id==='nalanda')sh=`<rect y="205" width="400" height="35" fill="${D}"/><rect x="40" y="165" width="320" height="42" fill="${D}"/><rect x="70" y="138" width="70" height="30" fill="${D}"/><rect x="160" y="118" width="90" height="50" fill="${D}"/><rect x="270" y="142" width="64" height="26" fill="${D}"/><path d="M178,168 v-24 a12,12 0 0 1 24,0 v24z" fill="${c2}"/><path d="M212,168 v-24 a12,12 0 0 1 24,0 v24z" fill="${c2}"/><path d="M80,168 v-14 a9,9 0 0 1 18,0 v14z" fill="${c2}"/><path d="M290,168 v-14 a9,9 0 0 1 18,0 v14z" fill="${c2}"/>`;
+  if(id==='vaishali')sh=`<rect y="195" width="400" height="45" fill="#5f87ad"/><path d="M0,212 q25,-8 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><rect x="192" y="88" width="16" height="108" fill="#8a5a3a"/><path d="M180,90 q20,-16 40,0z" fill="#8a5a3a"/><rect x="190" y="62" width="20" height="24" rx="7" fill="#8a5a3a"/><path d="M60,196 a38,32 0 0 1 76,0z" fill="#ead9b5"/><rect x="95" y="152" width="6" height="12" fill="#ead9b5"/><path d="M290,196 a30,24 0 0 1 60,0z" fill="#ead9b5"/>`;
+  if(id==='patna')sh=`<rect y="200" width="400" height="40" fill="${D}"/><path d="M0,218 q30,-7 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 t60,0" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/><rect x="95" y="150" width="210" height="52" fill="${D}"/><ellipse cx="135" cy="148" rx="22" ry="28" fill="#e0a030"/><ellipse cx="200" cy="138" rx="30" ry="38" fill="#e0a030"/><ellipse cx="265" cy="148" rx="22" ry="28" fill="#e0a030"/><rect x="198.5" y="84" width="3" height="16" fill="#e0a030"/><rect x="133.5" y="108" width="3" height="12" fill="#e0a030"/><rect x="263.5" y="108" width="3" height="12" fill="#e0a030"/>`;
+  return `<svg class="art ${cls}" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${S[id].name.en} illustration"><defs><linearGradient id="g${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="400" height="240" fill="url(#g${n})"/><circle cx="318" cy="62" r="24" fill="#fff6dc" opacity=".85"/>${sh}</svg>`}
+
+/* ================= REAL PHOTOS (Wikimedia Commons, open licences; cartoon art is only an offline fallback) ================= */
+const PHOTO={
+ bodhgaya:{f:'Mahabodhi temple complex, Bodhgaya 23.jpg',by:'Rohit Sharma',lic:'CC BY-SA 4.0'},
+ rajgir:{f:'Vishwa Shanti Stupa, Rajgir 2.jpg',by:'Rohit Sharma',lic:'CC BY-SA 4.0'},
+ nalanda:{f:'Nalanda Ruins (29).jpg',by:'Sumitsurai',lic:'CC BY-SA 4.0'},
+ vaishali:{f:'Asokan Pillar at Archeological remains of Vaishali, Kolhua in Bihar 13.jpg',by:'Amitabha Gupta',lic:'CC BY 4.0'},
+ patna:{f:'Takhat Sachkhand Sri Patna Sahib.jpg',by:'Abhinoor Singh Anand',lic:'CC BY-SA 4.0'}};
+const photoUrl=(id,w)=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PHOTO[id].f)}?width=${w}`;
+function art(id,cls='',w=640){
+  return `<img class="art ${cls}" src="${photoUrl(id,w)}" alt="${S[id].name.en}, Bihar (photo: ${PHOTO[id].by}, ${PHOTO[id].lic}, Wikimedia Commons)" decoding="async" onerror="this.outerHTML=artSvg('${id}','${cls}')">`}
+const credits=()=>'Photos from Wikimedia Commons: '+Object.keys(PHOTO).map(id=>`${S[id].name.en} by ${PHOTO[id].by} (${PHOTO[id].lic})`).join(' · ')+'.';
+
+/* ================= LIVE EVENT LOG (feeds the authority view) ================= */
+const LOG=[],COUNT={plans:0,asks:0,scans:0,site:{},lang:{en:0,hi:0,ja:0}};
+function ev(type,{site,text,sim}={}){
+  COUNT[{plan:'plans',ask:'asks',scan:'scans'}[type]]++;COUNT.lang[lang]++;if(site)COUNT.site[site]=(COUNT.site[site]||0)+1;
+  LOG.unshift({time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),type,text,lang,sim});if(tab===3)renderDash()}
+
+/* ================= NAV ================= */
+function renderNav(){
+  $('tabs').innerHTML=t('tabs').map((x,i)=>`<button class="tab ${i===tab?'on':''}" onclick="setTab(${i})">${x}</button>`).join('')+'<span class="sp"></span>'+Object.keys(L).map(k=>`<button class="chip ${k===lang?'on':''}" onclick="setLang('${k}')">${L[k]}</button>`).join('');
+  $('sub').textContent=t('sub');$('live').textContent=LIVE?'● Claude live':'offline mode';$('live').classList.toggle('on',LIVE);document.documentElement.lang=lang}
+function setTab(i){tab=i;for(let j=0;j<5;j++)$('v'+j).classList.toggle('hide',j!==i);renderNav();if(i===3)renderDash()}
+function setLang(l){speechSynthesis.cancel();lang=l;renderAll()}
+function renderGallery(){$('gal').innerHTML=Object.keys(S).map(id=>`<button class="gc" onclick="setTab(0);pick('${id}');$('v0').scrollIntoView({behavior:'smooth'})">${art(id)}<div>${S[id].name[lang]}<small>${S[id].tag}</small></div></button>`).join('')}
+
+/* ================= 1. AI PLANNER + MAP ================= */
+const W=520,H=520,proj=s=>[(S[s].lng-84.85)/0.65*430+45,(26.1-S[s].lat)/1.5*430+45];
+function renderPlan(){
+  const nodes=Object.keys(S).map(id=>{const[x,y]=proj(id),right=id==='nalanda'||id==='rajgir';
+   return `<g class="node" id="n-${id}" onclick="pick('${id}')"><circle class="ring" cx="${x}" cy="${y}" r="11"/><circle class="d" cx="${x}" cy="${y}" r="11"/><text x="${x+(right?-18:18)}" y="${y+(id==='nalanda'?-8:id==='rajgir'?18:5)}" text-anchor="${right?'end':'start'}">${S[id].name[lang]}</text></g>`}).join('');
+  $('v0').innerHTML=`<div class="card"><textarea id="req" rows="3" placeholder="${esc(t('ph'))}"></textarea>
+   <div class="row">${t('ex').map(x=>`<button class="chip" onclick="$('req').value=this.textContent;aiPlan()">${esc(x)}</button>`).join('')}</div>
+   <div class="row"><button class="go" onclick="aiPlan()">${t('gen')}</button><span class="note">${LIVE?'Powered by Claude over verified Bihar Tourism content.':'Offline planner. Add an API key to use Claude for fully custom requests.'}</span></div></div>
+  <div class="two"><div id="work"></div><div><div class="map"><svg viewBox="0 0 ${W} ${H}"><path d="M10,235 C120,215 200,160 290,172 S450,125 515,95" fill="none" stroke="#6fa8c9" stroke-width="10" opacity=".45" stroke-linecap="round"/><text x="30" y="262" fill="#4b86ab" font-size="13" font-style="italic">Ganga</text><path id="route" d=""/><g id="badges"></g>${nodes}<circle id="trav" r="8" fill="#fff" stroke="var(--accent)" stroke-width="4" class="hide"/></svg></div><div class="card side" id="side"></div></div></div>`;
+  if(seq.length)drawRoute(seq,false);pick(seq[0]||'bodhgaya',true)}
+function pick(id,quiet){
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('sel',n.id==='n-'+id));const s=S[id];
+  $('side').innerHTML=`${art(id)}<div class="in"><b class="serif" style="font-size:20px">${s.name[lang]}</b><p style="margin:6px 0">${s.blurb[lang]}</p><div class="hl">${s.hl.map(h=>`<span>${h}</span>`).join('')}</div>
+   <div class="row"><button class="go alt" onclick="sayOnce('${id}')">🔊 ${t('listen')}</button><button class="go alt" onclick="askAbout('${id}')">💬 Ask AI</button><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}">📍 ${t('map')}</a></div></div>`;
+  if(!quiet)ev('ask',{site:id,text:'Viewed '+s.name.en})}
+function sayOnce(id){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(S[id].name[lang]+'. '+S[id].blurb[lang]);u.lang=VOICE[lang];speechSynthesis.speak(u)}
+function askAbout(id){setTab(1);$('q').value=S[id].name[lang];askQ()}
+
+const STAGES=['Reading your request','Extracting your needs and constraints','Matching verified heritage content','Optimising the route','Writing your itinerary'];
+async function aiPlan(){
+  let text=$('req').value.trim();if(!text){text=t('ex')[0];$('req').value=text}
+  $('work').innerHTML=`<div class="card"><div class="ai-head"><span class="spark">✦</span><b>AI at work</b><span class="note">· ${LIVE?'Claude':'offline planner'}</span></div><ul class="stages">${STAGES.map((s,i)=>`<li id="st${i}"><i></i>${s}</li>`).join('')}</ul><div class="chips" id="und"></div><ol class="rsn" id="rsn"></ol></div><div id="days"></div>`;
+  let cur=0;const mark=i=>$('st'+i)?.classList.add('act'),done=i=>{const e=$('st'+i);if(e){e.classList.remove('act');e.classList.add('done')}};
+  mark(0);const timer=setInterval(()=>{if(cur<3){done(cur);mark(++cur)}},850);
+  let res=null;
+  if(LIVE){try{const r=await fetch('/api/plan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({request:text,lang,kb:kbText()})});if(r.ok)res=await r.json()}catch(e){}}
+  if(!res||!Array.isArray(res.days)||!res.days.length){await sleep(2600);res=localPlan(text)}
+  clearInterval(timer);for(let i=cur;i<4;i++){done(i);mark(i+1);await sleep(260)}
+  res.days=res.days.filter(d=>S[d.site]);
+  for(const u of (res.understood||[]).slice(0,7)){const s=document.createElement('span');s.textContent=u;$('und').appendChild(s);await sleep(170)}
+  for(const r of (res.reasoning||[]).slice(0,5)){const li=document.createElement('li');li.textContent=r;$('rsn').appendChild(li);await sleep(380)}
+  done(4);
+  seq=res.days.map(d=>d.site).filter((s,i,a)=>s!==a[i-1]);ev('plan',{site:seq[0],text:text.slice(0,70)});seq.slice(1).forEach(s=>COUNT.site[s]=(COUNT.site[s]||0)+1);
+  drawRoute(seq,true);
+  const dl=i=>lang==='ja'?`${i+1}${t('day')}`:`${t('day')} ${i+1}`;
+  $('days').innerHTML=(res.summary?`<p class="serif" style="font-size:19px;margin:16px 4px 0">${esc(res.summary)}</p>`:'')+res.days.map((d,i)=>{const p=res.days[i-1];const km=p&&p.site!==d.site?dist(p.site,d.site):null;
+   return `<div class="dcard" style="animation-delay:${i*.3}s"><div class="dart">${art(d.site)}</div><div class="dbody"><div class="dno">${dl(i)} · ${S[d.site].name[lang]}${km?` · ~${km} km`:''}</div><h3>${esc(d.title||S[d.site].name[lang])}</h3><p class="why">${esc(d.why||'')}</p><ul>${['morning','afternoon','evening'].filter(k=>d[k]).map(k=>`<li><b>${t(k)}</b> ${esc(d[k])}</li>`).join('')}</ul></div></div>`}).join('')+
+   ((res.tips||[]).length?`<div class="tips" style="animation-delay:${res.days.length*.3}s"><b>Good to know</b><ul style="margin:6px 0 0;padding-left:18px">${res.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="note" style="margin-top:6px">Distances are indicative. Confirm timings, tickets and bookings locally.</div></div>`:'');
+  $('days').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function localPlan(text){
+  const w={one:1,two:2,three:3,four:4,five:5,six:6,seven:7},m=text.match(/(\d+)\s*(?:-|\s)?(?:day|दिन|日)/i)||text.match(/\b(one|two|three|four|five|six|seven)\b/i);
+  let n=m?(+m[1]||w[m[1].toLowerCase()]):3;n=Math.min(7,Math.max(1,n||3));
+  const th=/sikh|guru|pilgrim|spiritual|तीर्थ|巡礼/i.test(text)?'spiritual':/histor|archaeolog|universit|इतिहास|歴史/i.test(text)?'history':'buddhist';
+  const light=/elderly|grandm|grandf|senior|wheelchair|mobility|can.?t climb|दादी|祖母/i.test(text),veg=/vegetarian|veg\b|शाकाहारी|ベジタリアン/i.test(text),fam=/family|kid|child|परिवार|家族/i.test(text),bud=/budget|cheap|सस्ता|予算/i.test(text);
+  const order=THEMES[th],ids=Array.from({length:n},(_,i)=>order[i%order.length]);
+  const und=[`${n} day${n>1?'s':''}`,TN[th].en.replace(/^./,c=>c.toUpperCase())];if(light)und.push('Light walking');if(veg)und.push('Vegetarian meals');if(fam)und.push('Family friendly');if(bud)und.push('Budget aware');
+  const rsn=[`Detected a ${n}-day trip focused on ${TN[th].en}.`,`Ordered sites ${ids.map(i=>S[i].name.en).join(' → ')} to keep drives short.`];
+  if(light)rsn.push('Marked uphill and long-walk stops as optional and suggested resting breaks.');if(veg)rsn.push('Added a note to confirm vegetarian dining at each stop.');rsn.push('Used only verified site content; timings and tickets left to confirm locally.');
+  return{summary:`A ${n}-day ${TN[th].en} journey through Bihar, shaped around your needs.`,understood:und,reasoning:rsn,
+   days:ids.map((id,i)=>({site:id,title:`${S[id].name.en}: ${S[id].tag}`,why:S[id].blurb.en.split('. ')[0]+'.',morning:`Visit ${S[id].hl[0]}${light?' (take it slowly, rest stops available)':''}.`,afternoon:`Explore ${S[id].hl[1]||S[id].hl[0]}.`,evening:veg?'Dinner at a vegetarian-friendly place (confirm locally).':'Local dinner and rest.'})),
+   tips:['Start early in the day to avoid midday heat.',light?'Ask local guides about vehicle access to minimise walking.':'Keep ID and tickets handy at heritage sites.','Offline mode: connect an API key for fully custom Claude plans.']}}
+function drawRoute(list,animate){
+  const pts=list.map(proj),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),r=$('route');r.setAttribute('d',d);
+  $('badges').innerHTML=pts.map((p,i)=>`<g><circle cx="${p[0]+14}" cy="${p[1]-14}" r="11" fill="${D}"/><text class="badge" x="${p[0]+14}" y="${p[1]-9.5}" text-anchor="middle">${i+1}</text></g>`).join('');
+  if(!animate||pts.length<2){r.style.strokeDasharray='';return}
+  const len=r.getTotalLength();r.style.transition='none';r.style.strokeDasharray=len;r.style.strokeDashoffset=len;r.getBoundingClientRect();
+  const dur=1800+list.length*500;r.style.transition=`stroke-dashoffset ${dur}ms ease-in-out`;r.style.strokeDashoffset=0;
+  const tv=$('trav');tv.classList.remove('hide');const t0=performance.now();
+  (function f(n){const k=Math.min(1,(n-t0)/dur),pt=r.getPointAtLength(len*k);tv.setAttribute('cx',pt.x);tv.setAttribute('cy',pt.y);if(k<1)requestAnimationFrame(f);else setTimeout(()=>tv.classList.add('hide'),600)})(t0)}
+
+/* ================= 2. AI GUIDE ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec;
+function renderGuide(){
+  $('v1').innerHTML=`<div class="two"><div class="card"><div class="chat" id="chat"></div>
+  <div class="row"><input type="text" id="q" style="flex:1;min-width:140px" placeholder="${t('ask')}" onkeydown="if(event.key==='Enter')askQ()"><button class="chip mic ${SR?'':'hide'}" id="mic" onclick="mic()">🎤</button><button class="go" onclick="askQ()">${t('send')}</button></div>
+  <div class="row">${t('chips').map(x=>`<button class="chip" onclick="$('q').value=this.textContent;askQ()">${x}</button>`).join('')}</div>
+  <label class="note"><input type="checkbox" id="voice"> 🔊 Speak answers</label></div>
+  <div class="card"><b class="serif" style="font-size:20px">What officials should notice</b><ul><li>Answers come from <b>verified content</b>; sources are shown under each reply.</li><li>Same question in any language: switch the language chips.</li><li>Voice in and out for visitors who can’t or won’t type.</li><li>Every question becomes a data point on the <b>Authority live view</b>.</li></ul></div></div>`;
+  hist=[];msg(t('hello'),'b')}
+function msg(text,cls,ids){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;if(ids&&ids.length)srcTag(d,ids);$('chat').appendChild(d);$('chat').scrollTop=1e9;return d}
+function srcTag(d,ids){const s=document.createElement('div');s.className='src';s.innerHTML=ids.map(x=>`<span>📚 ${S[x].name.en} · verified</span>`).join('');d.appendChild(s)}
+function mic(){if(rec){rec.stop();return}rec=new SR();rec.lang=VOICE[lang];rec.onresult=e=>{$('q').value=e.results[0][0].transcript;askQ()};rec.onend=()=>{rec=null;$('mic').classList.remove('rec')};$('mic').classList.add('rec');rec.start()}
+const sitesIn=v=>Object.keys(ALIAS).filter(k=>ALIAS[k].some(a=>v.toLowerCase().includes(a.toLowerCase())));
+async function askQ(){
+  const v=$('q').value.trim();if(!v)return;$('q').value='';msg(v,'u');const ids=sitesIn(v);ev('ask',{site:ids[0],text:v});
+  const w=msg('','b');w.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';let text=null;
+  if(LIVE){try{hist.push({role:'user',content:v});const r=await fetch('/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:hist,lang,kb:kbText()})});const j=await r.json();if(!r.ok)throw 0;text=j.text;hist.push({role:'assistant',content:text})}catch(e){hist.pop()}}
+  if(text===null){await sleep(650);text=local(v,ids)}
+  w.textContent=text;if(ids.length)srcTag(w,ids);$('chat').scrollTop=1e9;
+  if($('voice')&&$('voice').checked){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=VOICE[lang];speechSynthesis.speak(u)}}
+function local(v,ids){
+  if(/plan|itinerar|\bdays?\b|दिन|プラン|日間|旅程/i.test(v)){setTab(0);$('req').value=v;setTimeout(aiPlan,100);return {en:'Building that for you in the AI Trip Planner now.',hi:'AI यात्रा योजना में अभी बना रहा हूँ।',ja:'AI旅行プランナーで作成します。'}[lang]}
+  if(/transport|reach|get from|how do i|taxi|train|交通|行き方|परिवहन|कैसे/i.test(v))return t('transport');
+  if(ids.length)return S[ids[0]].name[lang]+': '+S[ids[0]].blurb[lang];return t('unk')}
+const kbText=()=>Object.values(S).map(s=>`${s.name.en}: ${s.blurb.en} Highlights: ${s.hl.join(', ')}.`).join('\n')+'\n'+T.transport.en+'\nApprox road km: '+Object.entries(DIST).map(([k,v])=>k+'='+v).join(', ');
+
+/* ================= 3. QR SCAN ================= */
+let ST=0;
+function fakeQR(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;let s='';for(let i=0;i<144;i++){h=(h*1103515245+12345)>>>0;const r=Math.floor(i/12),c=i%12,corner=(c<3||c>8)&&(r<3||r>8);s+=`<i class="${(corner?true:(h>>16)&1)?'':'w'}"></i>`}return`<div class="qrbox">${s}</div>`}
+function renderScan(){
+  $('v2').innerHTML=`<div class="two"><div><div class="phone"><div class="screen" id="scr"></div></div></div>
+  <div class="card"><b class="serif" style="font-size:20px">Try it</b><p>Pick a monument plaque, then scan. The visitor’s phone opens a story in their language and reads it aloud, line by line. No app download.</p>
+  <div class="row">${Object.keys(S).map(id=>`<button class="chip" id="p-${id}" onclick="plaque('${id}')">${S[id].name[lang]}</button>`).join('')}</div>
+  <p class="note">Production: each QR holds a short link to that monument’s verified, expert-reviewed narration in 20+ languages, with audio, images and nearby suggestions.</p></div></div>`;plaque('nalanda')}
+function plaque(id){speechSynthesis.cancel();ST++;document.querySelectorAll('[id^=p-]').forEach(b=>b.classList.toggle('on',b.id==='p-'+id));
+  $('scr').innerHTML=`<div class="cam" id="cam">${fakeQR(id)}<div class="scan"></div></div><div class="note" style="text-align:center">${t('point')} · ${S[id].name.en}</div><button class="go" onclick="doScan('${id}')">📷 ${t('scan')}</button>`}
+function doScan(id){$('cam').classList.add('scanning');setTimeout(()=>{ev('scan',{site:id,text:'QR scan at '+S[id].name.en});story(id)},1500)}
+function story(id){
+  const s=S[id],sent=s.blurb[lang].split(/(?<=[.。।])\s*/).filter(Boolean),my=++ST;
+  $('scr').innerHTML=`${art(id)}<div><b class="serif" style="font-size:20px">${s.name[lang]}</b><div class="note">Verified heritage narration · ${L[lang]}</div></div><div class="bar"><i id="pb"></i></div><div class="story">${sent.map((x,i)=>`<p class="s">${x} </p>`).join('')}</div><div class="hl">${s.hl.map(h=>`<span>${h}</span>`).join('')}</div><div class="row"><button class="go" id="pl">🔊 ${t('listen')}</button><button class="go alt" onclick="plaque('${id}')">↺</button></div>`;
+  let i=0;const next=()=>{if(my!==ST)return;const els=document.querySelectorAll('.s');if(i>=sent.length){$('pb').style.width='100%';return}
+    els.forEach((e,j)=>e.classList.toggle('on',j===i));$('pb').style.width=((i+1)/sent.length*100)+'%';const idx=i++;let fin=false;const go=()=>{if(!fin){fin=true;setTimeout(next,250)}};
+    if('speechSynthesis' in window){const u=new SpeechSynthesisUtterance(sent[idx]);u.lang=VOICE[lang];u.onend=go;u.onerror=go;speechSynthesis.speak(u);setTimeout(go,Math.max(3000,sent[idx].length*110))}else setTimeout(go,3500)};
+  $('pl').onclick=()=>{speechSynthesis.cancel();i=0;ST++;story(id)};next()}
+
+/* ================= 4. AUTHORITY LIVE VIEW ================= */
+function renderDash(){
+  const total=COUNT.plans+COUNT.asks+COUNT.scans,sites=Object.entries(COUNT.site).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...sites.map(x=>x[1])),lm=Math.max(1,...Object.values(COUNT.lang));
+  $('v3').innerHTML=`<div class="row"><b class="serif" style="font-size:22px">Live view for Tourism officials</b><span class="sp"></span><button class="go alt" onclick="simulate()">▶ Simulate a busy day</button><button class="go alt" onclick="resetDash()">Reset</button></div>
+  <p class="note">Counts come from what you do in this demo (and “Simulate”, tagged as simulated). They are not real visitor statistics.</p>
+  <div class="tiles"><div class="card tile"><b>${COUNT.plans}</b><span>AI trip plans</span></div><div class="card tile"><b>${COUNT.asks}</b><span>Questions & site views</span></div><div class="card tile"><b>${COUNT.scans}</b><span>QR scans</span></div><div class="card tile"><b>${total}</b><span>Total interactions</span></div></div>
+  <div class="two"><div class="card"><b>Most-wanted destinations</b>${sites.length?sites.map(([k,v])=>`<div class="hb"><em>${S[k].name.en}</em><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join(''):'<p class="note">Interact with the demo to see this fill.</p>'}<b style="display:block;margin-top:14px">Visitor languages</b>${Object.keys(L).map(k=>`<div class="hb"><em>${L[k]}</em><div class="bar"><i style="width:${COUNT.lang[k]/lm*100}%"></i></div><span>${COUNT.lang[k]}</span></div>`).join('')}</div>
+  <div class="card"><b>Activity feed</b><div class="feed">${LOG.length?LOG.slice(0,40).map(e=>`<div><span class="note">${e.time}</span> · ${e.type==='plan'?'🗺':e.type==='scan'?'📷':'💬'} ${esc(e.text||'')} <span class="note">[${e.lang}${e.sim?', simulated':''}]</span></div>`).join(''):'<p class="note">No activity yet.</p>'}</div><p class="note">Example insight: rising Japanese-language questions about Nalanda → add Japanese signage and guides there.</p></div></div>`}
+function simulate(){const ids=Object.keys(S),ls=['en','en','hi','ja'],ty=['ask','ask','plan','scan'],old=lang;
+  for(let i=0;i<48;i++){const id=ids[Math.floor(Math.random()**1.6*ids.length)];lang=ls[Math.floor(Math.random()*4)];const k=ty[Math.floor(Math.random()*4)];
+   ev(k,{site:id,sim:true,text:k==='scan'?'QR scan at '+S[id].name.en:k==='plan'?'Planned trip starting '+S[id].name.en:'Asked about '+S[id].name.en})}lang=old;renderDash()}
+function resetDash(){COUNT.plans=COUNT.asks=COUNT.scans=0;COUNT.site={};COUNT.lang={en:0,hi:0,ja:0};LOG.length=0;renderDash()}
+
+/* ================= 5. PILOT ================= */
+function renderPilot(){
+  $('v4').innerHTML=`<div class="card"><h3 class="serif" style="margin-top:0;font-size:24px">Smart Buddhist Circuit Pilot: Bodh Gaya · Rajgir · Nalanda</h3>
+  <table><tr><th>Weeks</th><th>Deliverable</th></tr><tr><td>1–3</td><td>Verified knowledge base reviewed with Tourism Dept / ASI experts; language scope</td></tr><tr><td>4–8</td><td>AI guide (web + WhatsApp) and AI trip planner</td></tr><tr><td>9–10</td><td>QR heritage narration at pilot sites</td></tr><tr><td>11–13</td><td>Authority dashboard, field pilot, feedback, handover report</td></tr></table></div>
+  <div class="card" style="margin-top:14px"><table><tr><th>Phase</th><th>Scope</th><th>Indicative</th></tr><tr><td>1 · MVP</td><td>Multilingual guide, curated data, AI planner</td><td>₹8–15 lakh</td></tr><tr><td>2 · Smart Tourism</td><td>Voice, WhatsApp, QR guides, analytics</td><td>₹20–40 lakh</td></tr><tr><td>3 · Integrated</td><td>More destinations, bookings, administration</td><td>₹50 lakh–1 crore+</td></tr></table>
+  <p class="note">Preliminary planning estimates, not a quotation. Heritage content requires expert validation. Positioned as an engagement layer on Bihar Tourism’s existing platforms.</p></div>`}
+
+function renderAll(){renderNav();renderGallery();$('heroart').innerHTML=art('bodhgaya','hero-art',1280);$('credits').textContent=credits();renderPlan();renderGuide();renderScan();renderDash();renderPilot()}
+fetch('/api/status').then(r=>r.json()).then(j=>{LIVE=j.live;renderNav();renderPlan()}).catch(()=>{});
+renderAll();
+</script>
+</body>
+</html>

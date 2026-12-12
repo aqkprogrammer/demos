@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /wishlist
+
+Sitemap: https://vanillastudio.in/sitemap.xml

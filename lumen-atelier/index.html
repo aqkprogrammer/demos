@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lumen Atelier — Lighting, lit</title>
+<meta name="description" content="A lighting catalogue where the fixtures actually light up: procedural SVG fixtures, a time-of-day engine and a room designer."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#">Lumen<span>Atelier</span></a>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab is-on" role="tab" aria-selected="true" data-tab="catalogue">Catalogue</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="room">Room</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="project">Project<span class="badge" id="projBadge">0</span></button>
+  </nav>
+
+  <div class="topbar-right">
+    <button class="icon-btn" id="paletteBtn">Search<kbd>⌘K</kbd></button>
+    <button class="icon-btn round" id="shareBtn" title="Copy a link to this view" aria-label="Copy link">↗</button>
+    <div class="switchbox">
+      <span class="switch-label">Light</span>
+      <button class="switch" data-role="light-switch" role="switch" aria-checked="false" aria-label="Turn the lights on">
+        <span class="knob"></span>
+      </button>
+    </div>
+    <button class="icon-btn round" id="helpBtn" title="Shortcuts" aria-label="Shortcuts">?</button>
+  </div>
+</header>
+
+<!-- ============================ CATALOGUE ============================ -->
+<section class="view" data-view="catalogue">
+  <div class="hero">
+    <p class="eyebrow">The collection <i class="hair"></i> <span id="count">24</span> pieces in production</p>
+    <h1>All&nbsp;Lighting</h1>
+    <p class="lede">Every fixture on this page is drawn, not photographed — so it can actually be switched on.
+      Move the clock, dim the room, or build one.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="searchbox">
+      <input id="search" type="search" placeholder="Search fixtures, materials…" aria-label="Search" autocomplete="off"/>
+      <button id="searchClear" aria-label="Clear search">✕</button>
+    </div>
+    <button id="filterBtn" class="tool" aria-expanded="false">+ Filter</button>
+    <div class="sortwrap">
+      <label for="sort">Sort</label>
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+        <option value="bright">Brightest first</option>
+        <option value="thrifty">Lowest load</option>
+        <option value="az">A – Z</option>
+      </select>
+    </div>
+    <div class="views">
+      <span>View</span>
+      <button class="view-btn" data-view="S">S</button>
+      <button class="view-btn is-on" data-view="M">M</button>
+      <button class="view-btn" data-view="L">L</button>
+    </div>
+  </div>
+
+  <div id="filterPanel" class="filters" hidden>
+    <div class="frow"><span class="fkey">Category</span><div class="chips" id="catChips"></div></div>
+    <div class="frow"><span class="fkey">Material</span><div class="chips" id="matChips"></div></div>
+    <div class="frow">
+      <span class="fkey">Budget</span>
+      <input id="price" class="slider wide" type="range" min="500" max="12000" step="100" value="12000" aria-label="Maximum price"/>
+      <output id="priceOut">Any</output>
+    </div>
+    <button id="resetFilters" class="reset">Reset</button>
+  </div>
+
+  <main id="grid" class="grid" data-view="M"></main>
+  <p id="emptyState" class="empty" hidden>Nothing matches that. <button class="link" onclick="resetFilters()">Clear the filters</button></p>
+</section>
+
+<!-- ============================== ROOM =============================== -->
+<section class="view" data-view="room" hidden>
+  <div class="hero room-hero">
+    <div class="room-hero-lead">
+      <p class="eyebrow">Try it in place <i class="hair"></i> Five mounting points</p>
+      <h1>The&nbsp;Room</h1>
+      <p class="lede">Five mounting points, one room. Everything you hang here throws its light into the same
+        space — the numbers underneath are what the room is actually doing.</p>
+    </div>
+    <div class="room-presets" id="roomPresets">
+      <button data-preset="Dinner" class="is-on">Dinner</button>
+      <button data-preset="Reading">Reading</button>
+      <button data-preset="Party">Party</button>
+      <button data-preset="Away">Away</button>
+    </div>
+  </div>
+  <div class="room-readout" id="roomReadout"></div>
+  <div class="room-stage"><div class="room-canvas" id="roomCanvas"></div></div>
+  <div class="slot-rail" id="slotRail"></div>
+</section>
+
+<!-- ============================= PROJECT ============================= -->
+<section class="view" data-view="project" hidden>
+  <div class="hero">
+    <p class="eyebrow">Specification <i class="hair"></i> For your electrician</p>
+    <h1>Your&nbsp;Project</h1>
+    <p class="lede">Load, output, and what it costs to leave on. Adjust the hours and the tariff to match the room.</p>
+  </div>
+
+  <p id="projEmpty" class="empty" hidden>Nothing specified yet — add a fixture from the catalogue.</p>
+
+  <div id="projTable" class="proj-wrap">
+    <table class="proj">
+      <thead><tr><th>Fixture</th><th class="num">Each</th><th>Qty</th><th class="num">Load</th><th class="num">Output</th><th class="num">Total</th><th></th></tr></thead>
+      <tbody id="projList"></tbody>
+    </table>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>Totals</h3>
+        <div class="stats" id="projTotals"></div>
+        <div class="panel-actions">
+          <button class="buy" id="projCopy">Copy specification</button>
+          <button class="ghost" id="projClear">Clear</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Running cost</h3>
+        <label class="field"><span>Hours a day</span>
+          <input id="projHours" class="slider" type="range" min="1" max="12" step="1" value="4"/>
+          <output id="projHoursOut">4 h/day</output></label>
+        <label class="field"><span>Tariff</span>
+          <input id="projRate" class="slider" type="range" min="5" max="60" step="1" value="28"/>
+          <output id="projRateOut">28¢/kWh</output></label>
+        <div class="stats" id="energyOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span class="foot-mark">Lumen Atelier <i class="hair"></i> Hand-blown, hand-bent, hand-wired in Murano and Copenhagen.</span>
+  <span class="keys"><kbd>⌘K</kbd> command <kbd>L</kbd> light <kbd>A</kbd> auto <kbd>?</kbd> shortcuts</span>
+</footer>
+
+<!-- ============================== DOCK =============================== -->
+<div id="dock" class="dock" aria-label="Room controls">
+  <button id="dockToggle" class="dock-min" aria-expanded="true" aria-label="Collapse controls"></button>
+
+  <div class="dock-row">
+    <span class="clock" id="clockOut">13:00</span>
+    <input id="timeline" class="slider time" type="range" min="0" max="24" step="0.05" value="13" aria-label="Time of day"/>
+    <span class="phase" id="phase">Daylight</span>
+    <span class="chips-mini" id="timeChips">
+      <button data-h="6">Dawn</button><button data-h="13">Noon</button>
+      <button data-h="19.5">Dusk</button><button data-h="23.5">Night</button>
+    </span>
+    <button id="autoBtn" class="pill" aria-pressed="false" title="Run the day (A)">Auto</button>
+    <button id="syncBtn" class="pill ghosty" title="Let the switch drive the time">Sync</button>
+  </div>
+
+  <div class="dock-row">
+    <span class="dock-label">Dim</span>
+    <input id="dimmer" class="slider" type="range" min="2" max="100" value="80" aria-label="Dimmer"/>
+    <output id="dimOut">80%</output>
+    <span class="dock-sep"></span>
+    <span class="dock-label">Temp</span>
+    <input id="kelvin" class="slider k" type="range" min="1900" max="5200" step="50" value="2700" aria-label="Colour temperature"/>
+    <output id="kOut">2700K</output>
+    <button id="autoK" class="pill tiny" aria-pressed="false" title="Follow the sun">Circadian</button>
+    <span class="dock-sep"></span>
+    <span class="presets" id="presets">
+      <button data-dim="14" data-k="2000">Candle</button>
+      <button class="is-on" data-dim="80" data-k="2700">Evening</button>
+      <button data-dim="100" data-k="3400">Studio</button>
+      <button data-dim="62" data-k="4600">Gallery</button>
+    </span>
+  </div>
+</div>
+
+<!-- =========================== COMPARE BAR =========================== -->
+<div id="compareBar" class="comparebar" hidden>
+  <span class="cmp-title">Compare <b id="cmpCount">0</b>/3</span>
+  <div class="cmp-chips" id="cmpChips"></div>
+  <button class="buy sm" id="cmpOpen">Compare</button>
+  <button class="link" id="cmpClear">Clear</button>
+</div>
+
+<!-- ============================== SHEETS ============================= -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-back"></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="close" id="closeModal" aria-label="Close">✕</button>
+    <div class="sheet-scene"><div class="scene" id="mScene"></div></div>
+    <div class="sheet-info">
+      <span class="mtag" id="mCat"></span>
+      <h2 id="mName"></h2>
+      <p class="price" id="mPrice"></p>
+      <p class="desc" id="mDesc"></p>
+      <div class="ways" id="mWays"></div>
+      <dl class="specs" id="mSpecs"></dl>
+      <div class="sheet-actions">
+        <button class="buy" id="mAdd">Add to project</button>
+        <button class="ghost" id="mCompare">Compare</button>
+        <button class="ghost" id="mToggle">Toggle light</button>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div id="compareModal" class="modal" hidden>
+  <div class="modal-back"></div>
+  <article class="sheet wide" role="dialog" aria-modal="true" aria-label="Compare fixtures">
+    <button class="close" id="cmpClose" aria-label="Close">✕</button>
+    <div class="cmp-body">
+      <table class="cmp-table" id="cmpTable"></table>
+    </div>
+  </article>
+</div>
+
+<div id="palette" class="palette" hidden>
+  <div class="modal-back"></div>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="palInput" type="text" placeholder="Search fixtures or run a command…" autocomplete="off" spellcheck="false"/>
+    <ul class="pal-list" id="palList"></ul>
+    <div class="pal-foot"><kbd>↑</kbd><kbd>↓</kbd> move <kbd>⏎</kbd> run <kbd>esc</kbd> close</div>
+  </div>
+</div>
+
+<div id="help" class="modal" hidden>
+  <div class="modal-back"></div>
+  <article class="sheet narrow" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <button class="close" id="helpClose" aria-label="Close">✕</button>
+    <div class="sheet-info">
+      <span class="mtag">Keyboard</span>
+      <h2>Everything, without the mouse</h2>
+      <dl class="specs keys-list">
+        <dt><kbd>⌘K</kbd></dt><dd>Command palette — search fixtures, run anything</dd>
+        <dt><kbd>L</kbd></dt><dd>Lights on / off</dd>
+        <dt><kbd>A</kbd></dt><dd>Auto — run the day on a loop</dd>
+        <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Dimmer, ±6%</dd>
+        <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Time, ±30 minutes</dd>
+        <dt><kbd>/</kbd></dt><dd>Search the catalogue</dd>
+        <dt><kbd>F</kbd></dt><dd>Filters</dd>
+        <dt><kbd>C</kbd></dt><dd>Compare what you have selected</dd>
+        <dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Catalogue · Room · Project</dd>
+        <dt><kbd>esc</kbd></dt><dd>Close whatever is open</dd>
+      </dl>
+    </div>
+  </article>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="fixtures.js"></script>
+<script src="engine.js"></script>
+<script src="room.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

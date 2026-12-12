@@ -1,0 +1,2 @@
+:HL["/demos/gesture-arena/_next/static/chunks/2ylyxh2ibi9hf.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"L5Tjx-SIqx5h8QN0d4XGi"}

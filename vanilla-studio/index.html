@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-IN">
+  <head><script>/*gh-path*/(function(){var p=sessionStorage.getItem('gh-path');if(p){sessionStorage.removeItem('gh-path');history.replaceState(null,'',p)}})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F8F4EC" />
+    <title>Vanilla Studio | Women's Fashion Boutique</title>
+    <meta
+      name="description"
+      content="Shop elegant Kurtis, Pakistani Suits, Indian Suits, Jewellery & Accessories — curated fashion for the modern woman by Vanilla Studio."
+    />
+    <link rel="canonical" href="https://vanillastudio.in/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vanilla Studio" />
+    <meta property="og:title" content="Vanilla Studio | Women's Fashion Boutique" />
+    <meta
+      property="og:description"
+      content="Shop elegant Kurtis, Pakistani Suits, Indian Suits, Jewellery & Accessories."
+    />
+    <meta property="og:url" content="https://vanillastudio.in/" />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=1200&h=630&q=70&crop=focalpoint&fp-x=0.5&fp-y=0.35&fp-z=1"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/demos/vanilla-studio/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <script>
+      // Preload the art-directed hero only on the homepage (mirrors src/lib/image.ts).
+      (function () {
+        if (location.pathname.replace(/\/$/,'') !== '/demos/vanilla-studio') return;
+        var id = '1583391733956-3750e0ff4e8b';
+        function url(w, h, fy) {
+          return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&h=' + h +
+            '&q=70&crop=focalpoint&fp-x=0.5&fp-y=' + fy + '&fp-z=1';
+        }
+        function add(widths, ratio, fy, media) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.setAttribute('fetchpriority', 'high');
+          l.setAttribute('imagesrcset', widths.map(function (w) { return url(w, Math.round(w * ratio), fy) + ' ' + w + 'w'; }).join(', '));
+          l.setAttribute('imagesizes', '100vw');
+          l.media = media;
+          document.head.appendChild(l);
+        }
+        add([1280, 1600, 1920, 2400], 0.6, 0.35, '(min-width: 768px)');
+        add([480, 750, 1080], 1.7, 0.42, '(max-width: 767.98px)');
+      })();
+    </script>
+    <style>
+      /* App shell: paints instantly while the JS bundle loads, replaced on first React render */
+      .vs-shell { min-height: 100svh; background: #f8f4ec; }
+      .vs-shell-bar { height: 36px; background: #241d19; }
+      .vs-shell-head { height: 64px; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #e3d8c9; }
+      .vs-shell-logo { font: 500 1.15rem/1 Georgia, 'Times New Roman', serif; letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; color: #241d19; text-align: center; }
+      .vs-shell-logo small { display: block; margin-top: 9px; font: 600 0.5rem/1 system-ui, sans-serif; letter-spacing: 0.62em; margin-right: -0.62em; }
+      .vs-home .vs-shell-head { position: absolute; inset: 36px 0 auto; border: 0; }
+      .vs-home .vs-shell-logo { color: #fffdf8; }
+      .vs-home .vs-shell-hero { height: calc(100svh - 36px); min-height: 560px; background: #3a2b24; }
+      @media (min-width: 1024px) { .vs-shell-head { height: 72px; padding-bottom: 44px; box-sizing: content-box; } }
+    </style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "name": "Vanilla Studio",
+        "url": "https://vanillastudio.in/",
+        "description": "A home boutique of curated Indian and Pakistani fashion, jewellery and accessories.",
+        "priceRange": "₹₹",
+        "sameAs": ["https://instagram.com/vanillastudio"]
+      }
+    </script>
+    <script type="module" crossorigin src="/demos/vanilla-studio/assets/index-KC192hrs.js"></script>
+    <link rel="stylesheet" crossorigin href="/demos/vanilla-studio/assets/index-DcO0e3IR.css">
+  <script>(function(){var r=[["^/(shop|category/)",["assets/Shop-B-X7wbe5.js","assets/ProductGrid-B0Dnis04.js","assets/NotFound-B2hi0G29.js","assets/x-vLXrCk8m.js"]],["^/product/",["assets/Product-ieRBLqLV.js","assets/Selectors-5NucASfi.js","assets/truck-BZrnXdBt.js"]]],p=location.pathname.replace('/demos/vanilla-studio','');for(var i=0;i<r.length;i++){if(new RegExp(r[i][0]).test(p)){r[i][1].forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.href='/demos/vanilla-studio/'+f;document.head.appendChild(l)});break}}})();</script></head>
+  <body>
+    <div id="root">
+      <div class="vs-shell" aria-hidden="true">
+        <div class="vs-shell-bar"></div>
+        <div class="vs-shell-head"><div class="vs-shell-logo">Vanilla<small>Studio</small></div></div>
+        <div class="vs-shell-hero"></div>
+      </div>
+      <script>
+        if (location.pathname.replace(/\/$/,'') === '/demos/vanilla-studio') document.currentScript.previousElementSibling.classList.add('vs-home');
+      </script>
+    </div>
+    <noscript>
+      <p style="font-family: Georgia, serif; padding: 2rem; text-align: center">
+        Vanilla Studio — curated kurtis, Pakistani suits, jewellery and accessories. Please enable JavaScript to shop.
+      </p>
+    </noscript>
+  </body>
+</html>

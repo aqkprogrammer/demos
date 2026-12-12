@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1040"/>
+      <stop offset="1" stop-color="#05060d"/>
+    </linearGradient>
+    <linearGradient id="die" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c3c8e0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="228" r="190" fill="url(#glow)"/>
+  <g transform="rotate(-14 256 240)">
+    <rect x="146" y="130" width="220" height="220" rx="52" fill="url(#die)"/>
+    <circle cx="202" cy="186" r="21" fill="#ff4d6d"/>
+    <circle cx="310" cy="186" r="21" fill="#2ee6a8"/>
+    <circle cx="256" cy="240" r="21" fill="#a78bfa"/>
+    <circle cx="202" cy="294" r="21" fill="#4d94ff"/>
+    <circle cx="310" cy="294" r="21" fill="#ffc93c"/>
+  </g>
+  <text x="256" y="452" text-anchor="middle" font-family="system-ui,sans-serif" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="4">LV</text>
+</svg>
